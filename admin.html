@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang Quản trị Báo chí (CMS) | Mega Story Hát Then</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <style>
+    :root {
+      --bg: #F3F4F6;
+      --card: #FFFFFF;
+      --primary: #0F218D;
+      --accent: #2337A8;
+      --border: #E5E7EB;
+      --text: #111827;
+      --muted: #6B7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, #0F218D 0%, #2337A8 52%, #4155CE 100%);
+      padding: 20px;
+    }
+    .login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 16px;
+      padding: 36px 30px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .login-card h1 { font-size: 22px; color: var(--primary); margin-bottom: 6px; }
+    .login-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 22px; }
+    .input {
+      width: 100%;
+      border: 1px solid #D1D5DB;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+    }
+    .input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+    textarea.input { min-height: 92px; resize: vertical; line-height: 1.6; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { opacity: 0.92; }
+    .btn-outline { background: #fff; border-color: #D1D5DB; color: #374151; }
+    .btn-outline:hover { background: #F9FAFB; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; }
+    .btn-danger { background: #FEE2E2; color: #991B1B; }
+
+    /* App Layout */
+    .cms-layout { display: none; min-height: 100vh; }
+    .cms-layout.active { display: flex; }
+    .sidebar {
+      width: 250px;
+      background: var(--primary);
+      color: #fff;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .sb-brand { padding: 6px 10px 18px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 14px; }
+    .sb-brand strong { font-size: 16px; display: block; }
+    .sb-brand span { font-size: 12px; opacity: 0.75; }
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.82);
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .nav-item.active { background: var(--accent); color: #fff; }
+    .sb-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 8px; }
+
+    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pill-green { background: #DCFCE7; color: #166534; }
+    .pill-amber { background: #FEF3C7; color: #92400E; }
+
+    .content-pad { padding: 24px; max-width: 1120px; width: 100%; margin: 0 auto; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: cmsFadeIn 0.35s cubic-bezier(0.22,1,0.36,1); }
+    @keyframes cmsFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 { font-size: 17px; color: var(--primary); margin-bottom: 6px; }
+    .card-desc { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: #374151; margin-bottom: 5px; }
+
+    .stat-box { background: #F9FAFB; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 22px; font-weight: 800; color: var(--primary); margin-top: 4px; }
+
+    /* Editor Toolbar */
+    .ed-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .ed-btn {
+      background: #F3F4F6;
+      border: 1px solid #D1D5DB;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ed-btn:hover { background: #E5E7EB; }
+    .ed-btn.link-btn { color: #0066CC; border-color: #93C5FD; background: #EFF6FF; }
+    .word-count { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+
+    /* Upload Row */
+    .upload-row { display: flex; gap: 8px; align-items: center; }
+    .thumb-prev { width: 110px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #F3F4F6; flex-shrink: 0; }
+
+    /* Repeater Item */
+    .rep-card {
+      background: #F9FAFB;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .rep-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; color: var(--primary); }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #F9FAFB; color: var(--muted); font-size: 12px; text-transform: uppercase; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #111827;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      z-index: 2000;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .cms-layout.active { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div class="login-wrap" id="loginWrap">
+    <form class="login-card" id="loginForm">
+      <h1>Tòa soạn Mega Story</h1>
+      <p>Đăng nhập để biên tập nội dung, ảnh báo chí, module tương tác và kiểm duyệt bình luận.</p>
+      <div class="field">
+        <label>Tên biên tập viên (ghi vào lịch sử sửa)</label>
+        <input type="text" class="input" id="editorName" placeholder="Ví dụ: Chu Tuấn An" value="Ban Biên Tập" required />
+      </div>
+      <div class="field">
+        <label>Mật khẩu quản trị</label>
+        <input type="password" class="input" id="loginPass" placeholder="Nhập mật khẩu..." required />
+      </div>
+      <div id="loginErr" style="color:#DC2626;font-size:12.5px;margin-bottom:10px;display:none;">Mật khẩu không chính xác!</div>
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">Đăng nhập Hệ thống</button>
+      <div style="text-align:center;margin-top:14px;">
+        <a href="./index.html" style="font-size:13px;color:var(--muted);">← Quay lại trang đọc báo</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- CMS SHELL -->
+  <div class="cms-layout" id="cmsLayout">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <strong>Mega Story CMS</strong>
+        <span>Hát Then — Đàn Tính</span>
+      </div>
+      <button class="nav-item active" data-tab="overview">📊 Tổng quan & Xuất bản</button>
+      <button class="nav-item" data-tab="general">⚙️ Cấu hình chung & SEO</button>
+      <button class="nav-item" data-tab="article">✍️ Biên tập 19 Đoạn & Link</button>
+      <button class="nav-item" data-tab="modules">🎛️ Media & 9 Module Tương tác</button>
+      <button class="nav-item" data-tab="comments">💬 Kiểm duyệt Bình luận</button>
+      <div class="sb-footer">
+        <a href="./index.html" target="_blank" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.25);">Mở trang đọc báo ↗</a>
+        <button class="btn btn-danger btn-sm" id="logoutBtn">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <strong style="font-size:15px;color:var(--primary);" id="topbarTitle">Tổng quan & Xuất bản</strong>
+          <span class="status-pill pill-green" id="sbStatusBadge">Đang kiểm tra...</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="btnPreviewPc">👁️ Xem trước (Live Preview)</button>
+          <button class="btn btn-accent btn-sm" id="btnSaveAll">💾 Lưu & Xuất bản</button>
+        </div>
+      </header>
+
+      <div class="content-pad">
+        <!-- TAB 1: OVERVIEW -->
+        <section class="tab-pane active" id="tab-overview">
+          <div class="card">
+            <h2>Trạng thái ấn phẩm</h2>
+            <p class="card-desc">Kiểm soát trạng thái hiển thị công khai của bài viết trước khi nộp bài hoặc gửi link cho độc giả.</p>
+            <div class="grid-4" style="margin-bottom:18px;">
+              <div class="stat-box"><div class="stat-label">Trạng thái bài</div><div class="stat-val" id="statStatus">Published</div></div>
+              <div class="stat-box"><div class="stat-label">Tổng số từ (19 đoạn)</div><div class="stat-val" id="statWords">0</div></div>
+              <div class="stat-box"><div class="stat-label">Bình luận độc giả</div><div class="stat-val" id="statComments">0</div></div>
+              <div class="stat-box"><div class="stat-label">Lưu trữ Cloud</div><div class="stat-val" id="statCloud" style="font-size:15px;">Demo Local</div></div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Chế độ xuất bản</label>
+                <select class="input" id="metaStatus">
+                  <option value="published">Đã xuất bản (Published) — Mọi người đều đọc được</option>
+                  <option value="draft">Bản nháp (Draft) — Tạm khóa trang đọc, chỉ xem qua Preview</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Ghi chú cho lần lưu này (hiển thị trong Edit Logs)</label>
+                <input type="text" class="input" id="saveNote" placeholder="Ví dụ: Cập nhật ảnh chụp sự kiện và sửa đoạn 19" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Sao lưu & Khôi phục dữ liệu (JSON)</h2>
+            <p class="card-desc">Tải toàn bộ nội dung bài viết thành file JSON về máy để dự phòng trước khi chỉnh sửa lớn.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" id="btnExportJson">⬇️ Xuất file sao lưu (.json)</button>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">⬆️ Nhập file sao lưu (.json)<input type="file" id="importJsonInput" accept=".json" style="display:none;" /></label>
+              <button class="btn btn-danger btn-sm" id="btnResetDefault">↺ Khôi phục dữ liệu mẫu gốc</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Lịch sử chỉnh sửa (Edit Logs)</h2>
+            <p class="card-desc">Tự động ghi nhận thời điểm và biên tập viên đã lưu cập nhật.</p>
+            <table>
+              <thead><tr><th>Thời gian</th><th>Biên tập viên</th><th>Thao tác / Ghi chú</th></tr></thead>
+              <tbody id="logsTableBody"><tr><td colspan="3" style="color:#888;">Chưa có lịch sử chỉnh sửa.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 2: GENERAL & SEO -->
+        <section class="tab-pane" id="tab-general">
+          <div class="card">
+            <h2>Thông tin tiêu đề, SEO & Banner PC / Mobile</h2>
+            <p class="card-desc">Upload trực tiếp 2 bộ ảnh thiết kế từ thư mục <strong>size máy tính</strong> và <strong>size điện thoại</strong> (hệ thống tự nén WebP tối ưu tốc độ ở Việt Nam).</p>
+            <div class="grid-2">
+              <div class="field"><label>Tên chuyên mục (Brand)</label><input class="input" id="gBrand" /></div>
+              <div class="field"><label>Chủ đề phụ (Category)</label><input class="input" id="gCategory" /></div>
+            </div>
+            <div class="field"><label>Tiêu đề chính (H1)</label><input class="input" id="gTitle" /></div>
+            <div class="grid-2">
+              <div class="field"><label>Tiêu đề ngắn (Thanh Sticky Header)</label><input class="input" id="gShortTitle" /></div>
+              <div class="field"><label>Thời gian xuất bản hiển thị</label><input class="input" id="gDate" /></div>
+            </div>
+            <div class="field"><label>Mô tả SEO (Meta Description)</label><textarea class="input" id="gSeoDesc" style="min-height:68px;"></textarea></div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>Banner Máy tính (size máy tính)</label>
+                <div class="upload-row">
+                  <img class="thumb-prev" id="prevPcBanner" src="" />
+                  <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+                    <input class="input" id="gPcBanner" placeholder="Dán link ảnh hoặc bấm Tải lên..." />
+                    <label class="btn btn-outline btn-sm" style="width:fit-content;">📤 Tải ảnh PC (nén WebP)<input type="file" accept="image/*" onchange="handleUpload(this, 'gPcBanner', 'prevPcBanner')" style="display:none;" /></label>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label>Banner Điện thoại (size điện thoại)</label>
+                <div class="upload-row">
+                  <img class="thumb-prev" id="prevMobBanner" src="" />
+                  <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+                    <input class="input" id="gMobBanner" placeholder="Dán link ảnh hoặc bấm Tải lên..." />
+                    <label class="btn btn-outline btn-sm" style="width:fit-content;">📤 Tải ảnh Mobile (nén WebP)<input type="file" accept="image/*" onchange="handleUpload(this, 'gMobBanner', 'prevMobBanner')" style="display:none;" /></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" style="display:flex;align-items:center;gap:8px;">
+              <input type="checkbox" id="gUseBannerOnly" />
+              <label for="gUseBannerOnly" style="margin:0;font-weight:500;">Ẩn lớp chữ tiêu đề đè lên Banner (bật ô này nếu ảnh thiết kế sẵn đã có sẵn chữ tiêu đề)</label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Video mở đầu (Nhạc Then / Hát Then)</h2>
+            <div class="grid-2">
+              <div class="field"><label>Link Video (YouTube hoặc link .mp4)</label><input class="input" id="gVideoUrl" placeholder="https://www.youtube.com/watch?v=... hoặc link .mp4" /></div>
+              <div class="field"><label>Ảnh bìa Video (Poster)</label><input class="input" id="gVideoPoster" /></div>
+            </div>
+            <div class="field"><label>Chú thích Video</label><input class="input" id="gVideoCap" /></div>
+          </div>
+
+          <div class="card">
+            <h2>Bảng màu giao diện & Đổi mật khẩu Admin</h2>
+            <div class="grid-4">
+              <div class="field"><label>Nền trang đọc</label><input type="color" class="input" id="cBg" style="height:40px;padding:4px;" /></div>
+              <div class="field"><label>Chàm lam đậm (Chủ đạo)</label><input type="color" class="input" id="cPrimary" style="height:40px;padding:4px;" /></div>
+              <div class="field"><label>Lam Cobalt (Chuyển sắc)</label><input type="color" class="input" id="cBrown" style="height:40px;padding:4px;" /></div>
+              <div class="field"><label>Vàng kem (Chữ nổi bật)</label><input type="color" class="input" id="cAccent" style="height:40px;padding:4px;" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Màu Hyperlink thuật ngữ</label><input type="color" class="input" id="cLink" style="height:40px;padding:4px;" /></div>
+              <div class="field"><label>Mật khẩu đăng nhập Admin</label><input type="text" class="input" id="gAdminPass" /></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Bảng Credit Nhóm tác giả</h2>
+            <div id="creditsEditor"></div>
+            <button class="btn btn-outline btn-sm" id="addCreditBtn">+ Thêm dòng Credit</button>
+          </div>
+        </section>
+
+        <!-- TAB 3: ARTICLE (19 PARAGRAPHS + HYPERLINK TOOL) -->
+        <section class="tab-pane" id="tab-article">
+          <div class="card">
+            <h2>Biên tập nội dung bài viết (19 đoạn & 3 Tít phụ)</h2>
+            <p class="card-desc">Bôi đen bất kỳ thuật ngữ nào trong ô văn bản rồi bấm nút <strong>🔗 Gắn Hyperlink xanh</strong> để tự động tạo liên kết màu xanh chuẩn báo chí.</p>
+            <div id="paragraphsContainer"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: MEDIA & 9 MODULES -->
+        <section class="tab-pane" id="tab-modules">
+          <!-- 1. Hotspot -->
+          <div class="card">
+            <h2>1. Module Tương tác Cấu tạo Đàn tính (Đoạn 4)</h2>
+            <div class="grid-2">
+              <div class="field"><label>Tiêu đề khung</label><input class="input" id="mHsTitle" /></div>
+              <div class="field"><label>Dòng hướng dẫn chạm</label><input class="input" id="mHsHint" /></div>
+            </div>
+            <div class="field">
+              <label>Ảnh Đàn tính</label>
+              <div class="upload-row">
+                <img class="thumb-prev" id="prevHsImg" src="" />
+                <input class="input" id="mHsImg" />
+                <label class="btn btn-outline btn-sm">📤 Tải ảnh<input type="file" accept="image/*" onchange="handleUpload(this,'mHsImg','prevHsImg')" style="display:none;" /></label>
+              </div>
+            </div>
+            <div class="field"><label>Chú thích ảnh (bắt buộc)</label><input class="input" id="mHsCap" /></div>
+            <div id="hsPointsEditor"></div>
+            <button class="btn btn-outline btn-sm" id="addHsPointBtn">+ Thêm điểm (+)</button>
+          </div>
+
+          <!-- 2. Collage -->
+          <div class="card">
+            <h2>2. Khối Ảnh Collage Nghi lễ Hát Then (Đoạn 5)</h2>
+            <div class="grid-2">
+              <div class="field"><label>Tiêu đề lớn khối Collage</label><input class="input" id="mColTitle" /></div>
+              <div class="field"><label>Nhãn phụ phía trên</label><input class="input" id="mColSub" /></div>
+            </div>
+            <div class="field"><label>Đoạn dẫn ngắn</label><input class="input" id="mColLead" /></div>
+            <div id="collageEditor"></div>
+            <button class="btn btn-outline btn-sm" id="addColImgBtn">+ Thêm ảnh vào Collage</button>
+          </div>
+
+          <!-- 3. Before / After -->
+          <div class="card">
+            <h2>3. Hiệu ứng Ảnh Trước – Sau (Đoạn 5–6)</h2>
+            <div class="grid-2">
+              <div class="rep-card">
+                <div class="rep-head">Ảnh bên trái (Trước / Xưa)</div>
+                <div class="field"><label>Nhãn hiển thị</label><input class="input" id="mBaBeforeLbl" /></div>
+                <div class="field"><label>Link ảnh</label><div class="upload-row"><input class="input" id="mBaBeforeImg" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'mBaBeforeImg')" style="display:none;" /></label></div></div>
+                <div class="field"><label>Chú thích ảnh trái</label><input class="input" id="mBaBeforeCap" /></div>
+              </div>
+              <div class="rep-card">
+                <div class="rep-head">Ảnh bên phải (Sau / Nay)</div>
+                <div class="field"><label>Nhãn hiển thị</label><input class="input" id="mBaAfterLbl" /></div>
+                <div class="field"><label>Link ảnh</label><div class="upload-row"><input class="input" id="mBaAfterImg" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'mBaAfterImg')" style="display:none;" /></label></div></div>
+                <div class="field"><label>Chú thích ảnh phải</label><input class="input" id="mBaAfterCap" /></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Audio Quotes (Artisan, BTC, Event) -->
+          <div class="card">
+            <h2>4. Các khối Trích dẫn kèm Âm thanh phỏng vấn (Đoạn 7, Đoạn 11, Đoạn 16)</h2>
+            <p class="card-desc">Hỗ trợ tải trực tiếp file ghi âm (.mp3, .m4a, .wav) lên Supabase Storage hoặc dán đường dẫn âm thanh.</p>
+            <div id="audioQuotesEditor"></div>
+          </div>
+
+          <!-- 5. Concert Overlay -->
+          <div class="card">
+            <h2>5. Ảnh nền Concert phủ hộp chữ (Đoạn 10)</h2>
+            <div class="field"><label>Ảnh nền tràn viền</label><div class="upload-row"><input class="input" id="mCoImg" /><label class="btn btn-outline btn-sm">📤 Tải ảnh<input type="file" accept="image/*" onchange="handleUpload(this,'mCoImg')" style="display:none;" /></label></div></div>
+            <div class="field"><label>Nội dung chữ trên hộp nâu</label><textarea class="input" id="mCoText"></textarea></div>
+            <div class="field"><label>Chú thích ảnh góc phải</label><input class="input" id="mCoCap" /></div>
+          </div>
+
+          <!-- 6. Toggle Lướt qua / Hiểu sâu -->
+          <div class="card">
+            <h2>6. Module So sánh “Lướt qua” vs “Hiểu sâu” (Đoạn 12)</h2>
+            <div class="grid-2">
+              <div class="field"><label>Tiêu đề module</label><input class="input" id="mTgHead" /></div>
+              <div class="field"><label>Phụ đề</label><input class="input" id="mTgSub" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="rep-card">
+                <div class="rep-head">Tab 1: Lướt qua</div>
+                <div class="field"><label>Tiêu đề</label><input class="input" id="mTgSkimTitle" /></div>
+                <div class="field"><label>Ảnh màn hình điện thoại</label><div class="upload-row"><input class="input" id="mTgSkimImg" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'mTgSkimImg')" style="display:none;" /></label></div></div>
+                <div class="field"><label>Chú thích ảnh</label><input class="input" id="mTgSkimCap" /></div>
+                <div class="field"><label>Đoạn mô tả 1</label><textarea class="input" id="mTgSkimP1" style="min-height:66px;"></textarea></div>
+                <div class="field"><label>Đoạn mô tả 2</label><textarea class="input" id="mTgSkimP2" style="min-height:66px;"></textarea></div>
+              </div>
+              <div class="rep-card">
+                <div class="rep-head">Tab 2: Hiểu sâu</div>
+                <div class="field"><label>Tiêu đề</label><input class="input" id="mTgDeepTitle" /></div>
+                <div class="field"><label>Ảnh trải nghiệm sâu</label><div class="upload-row"><input class="input" id="mTgDeepImg" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'mTgDeepImg')" style="display:none;" /></label></div></div>
+                <div class="field"><label>Chú thích ảnh</label><input class="input" id="mTgDeepCap" /></div>
+                <div id="tgDeepPointsEditor"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Project Zoom -->
+          <div class="card">
+            <h2>7. Ảnh Đại diện Dự án hiệu ứng phóng to (Đoạn 14)</h2>
+            <div class="field"><label>Ảnh đại diện dự án</label><div class="upload-row"><input class="input" id="mZoomImg" /><label class="btn btn-outline btn-sm">📤 Tải ảnh<input type="file" accept="image/*" onchange="handleUpload(this,'mZoomImg')" style="display:none;" /></label></div></div>
+            <div class="field"><label>Chú thích ảnh</label><input class="input" id="mZoomCap" /></div>
+          </div>
+
+          <!-- 8. Timeline -->
+          <div class="card">
+            <h2>8. Ảnh dạng Timeline trục dọc 1 – 2 – 3 (Đoạn 15)</h2>
+            <div id="timelineEditor"></div>
+            <button class="btn btn-outline btn-sm" id="addTlBtn">+ Thêm mốc Timeline</button>
+          </div>
+
+          <!-- 9. Carousel -->
+          <div class="card">
+            <h2>9. Bộ ảnh lướt ngang tại sự kiện (Đoạn 16)</h2>
+            <div id="carouselEditor"></div>
+            <button class="btn btn-outline btn-sm" id="addCarBtn">+ Thêm ảnh vào bộ lướt</button>
+          </div>
+        </section>
+
+        <!-- TAB 5: COMMENTS MODERATION -->
+        <section class="tab-pane" id="tab-comments">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div>
+                <h2>Kiểm duyệt Ý kiến độc giả</h2>
+                <p class="card-desc" style="margin:0;">Ghim bình luận hay, ẩn/xóa bình luận spam, hoặc trả lời dưới danh nghĩa Ban Biên Tập.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="btnReloadCm">↻ Tải lại</button>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Độc giả</th><th>Nội dung</th><th>Lượt thích</th><th>Trạng thái</th><th>Hành động</th></tr>
+              </thead>
+              <tbody id="adminCmBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CFG = window.APP_CONFIG || {};
+    const HAS_SUPABASE = Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase);
+    const sb = HAS_SUPABASE ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
+    const CACHE_KEY = "megastory_data_cache_v1";
+    const DRAFT_PREVIEW_KEY = "megastory_draft_preview_v1";
+    const LOCAL_COMMENTS_KEY = "megastory_comments_local_v1";
+    const LOCAL_LOGS_KEY = "megastory_edit_logs_local_v1";
+
+    let DATA = structuredClone(window.DEFAULT_DATA);
+    let CURRENT_EDITOR = "Ban Biên Tập";
+
+    const PARA_META = [
+      { key: "p1", label: "Đoạn 1 — SAPO (Mở đầu)", rows: 3 },
+      { key: "p2", label: "Đoạn 2 — Đặt vấn đề", rows: 3 },
+      { key: "sub1", label: "TÍT PHỤ 1 (Hiệu ứng động)", rows: 1 },
+      { key: "p4", label: "Đoạn 4 — Nguồn gốc & chiều sâu thiêng liêng", rows: 4 },
+      { key: "p5", label: "Đoạn 5 — Then trong đời sống truyền thống xưa", rows: 4 },
+      { key: "p6", label: "Đoạn 6 — Then trong đời sống hiện tại của cộng đồng", rows: 4 },
+      { key: "p7", label: "Đoạn 7 — Dẫn vào phỏng vấn nghệ nhân", rows: 3 },
+      { key: "p8", label: "Đoạn 8 — Chốt ý cụm 1 & mở đường", rows: 3 },
+      { key: "sub2", label: "TÍT PHỤ 2 (Dòng chảy mới)", rows: 1 },
+      { key: "p9", label: "Đoạn 9 — Bắt nhịp sự dịch chuyển", rows: 3 },
+      { key: "p10", label: "Đoạn 10 — Biểu hiện của dòng chảy mới", rows: 4 },
+      { key: "p11", label: "Đoạn 11 — Lý do & cảm xúc người trẻ (dẫn phỏng vấn BTC)", rows: 3 },
+      { key: "p12", label: "Đoạn 12 — Khoảng cách & thách thức phía sau hào hứng", rows: 4 },
+      { key: "p13", label: "Đoạn 13 — Chốt cụm 2 & mở lối sang trải nghiệm thực tế", rows: 3 },
+      { key: "sub3", label: "TÍT PHỤ 3 (Then Mạch Lưu Thanh)", rows: 1 },
+      { key: "p14", label: "Đoạn 14 — Xuất hiện dự án Then Mạch Lưu Thanh", rows: 3 },
+      { key: "p15", label: "Đoạn 15 — Trải nghiệm nhìn tận mắt, nghe tận tai", rows: 4 },
+      { key: "p16", label: "Đoạn 16 — Khoảnh khắc kết nối tại sự kiện", rows: 3 },
+      { key: "p17", label: "Đoạn 17 — Giá trị lan tỏa", rows: 3 },
+      { key: "p18", label: "Đoạn 18 — Hình ảnh khép lại (Phần kết 1)", rows: 3 },
+      { key: "p19", label: "Đoạn 19 — Lời kết mở rộng (Phần kết 2)", rows: 3 }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function deepMerge(base, override) {
+      if (!override || typeof override !== "object") return base;
+      const out = Array.isArray(base) ? [...base] : { ...base };
+      for (const k of Object.keys(override)) {
+        if (override[k] && typeof override[k] === "object" && !Array.isArray(override[k]) && base[k]) {
+          out[k] = deepMerge(base[k], override[k]);
+        } else {
+          out[k] = override[k];
+        }
+      }
+      return out;
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    // ==================== AUTH ====================
+    async function loadInitialData() {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) {
+        try { DATA = deepMerge(window.DEFAULT_DATA, JSON.parse(cached)); } catch (e) {}
+      }
+      if (sb) {
+        const { data, error } = await sb.from("site_config").select("status, data").eq("slug", CFG.SITE_SLUG).maybeSingle();
+        if (!error && data && data.data) {
+          DATA = deepMerge(window.DEFAULT_DATA, data.data);
+          DATA.meta.status = data.status || DATA.meta.status;
+          localStorage.setItem(CACHE_KEY, JSON.stringify(DATA));
+        }
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      await loadInitialData();
+      const pass = document.getElementById("loginPass").value;
+      const expected = (DATA.meta && DATA.meta.adminPassword) || CFG.DEFAULT_ADMIN_PASS || "chutuanan";
+      if (pass === expected) {
+        CURRENT_EDITOR = document.getElementById("editorName").value.trim() || "Ban Biên Tập";
+        sessionStorage.setItem("cms_authed", "1");
+        sessionStorage.setItem("cms_editor", CURRENT_EDITOR);
+        openCms();
+      } else {
+        document.getElementById("loginErr").style.display = "block";
+      }
+    });
+
+    document.getElementById("logoutBtn").onclick = () => {
+      sessionStorage.removeItem("cms_authed");
+      location.reload();
+    };
+
+    async function openCms() {
+      document.getElementById("loginWrap").style.display = "none";
+      document.getElementById("cmsLayout").classList.add("active");
+      const badge = document.getElementById("sbStatusBadge");
+      if (sb) {
+        badge.textContent = "● Supabase Online (Singapore)";
+        badge.className = "status-pill pill-green";
+        document.getElementById("statCloud").textContent = "Supabase Cloud";
+      } else {
+        badge.textContent = "● Chế độ Demo Local";
+        badge.className = "status-pill pill-amber";
+        document.getElementById("statCloud").textContent = "LocalStorage";
+      }
+      populateAllForms();
+      loadLogs();
+      loadAdminComments();
+    }
+
+    // Auto-login if session active
+    (async () => {
+      if (sessionStorage.getItem("cms_authed") === "1") {
+        CURRENT_EDITOR = sessionStorage.getItem("cms_editor") || "Ban Biên Tập";
+        await loadInitialData();
+        openCms();
+      }
+    })();
+
+    // ==================== NAVIGATION ====================
+    const TAB_TITLES = {
+      overview: "Tổng quan & Xuất bản",
+      general: "Cấu hình chung & SEO",
+      article: "Biên tập 19 Đoạn & Hyperlink",
+      modules: "Media & 9 Module Tương tác",
+      comments: "Kiểm duyệt Bình luận"
+    };
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("tab-" + tab).classList.add("active");
+        document.getElementById("topbarTitle").textContent = TAB_TITLES[tab];
+        if (tab === "comments") loadAdminComments();
+      };
+    });
+
+    // ==================== IMAGE WEBP COMPRESSION + UPLOAD ====================
+    async function compressToWebP(file, maxWidth = 1600, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let w = img.width, h = img.height;
+          if (w > maxWidth) { h = Math.round(h * (maxWidth / w)); w = maxWidth; }
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          canvas.toBlob(blob => resolve(blob || file), "image/webp", quality);
+        };
+        img.onerror = () => resolve(file);
+        img.src = url;
+      });
+    }
+
+    window.handleUpload = async (inputEl, targetInputId, previewImgId, isAudio = false) => {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      showToast(isAudio ? "Đang tải tệp âm thanh..." : "Đang nén WebP & tải ảnh lên...");
+      try {
+        let uploadBlob = file;
+        let ext = file.name.split(".").pop().toLowerCase();
+        if (!isAudio && file.type.startsWith("image/")) {
+          uploadBlob = await compressToWebP(file);
+          ext = "webp";
+        }
+        if (sb) {
+          const path = `${isAudio ? "audio" : "images"}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+          const { error } = await sb.storage.from(CFG.STORAGE_BUCKET || "media").upload(path, uploadBlob, {
+            cacheControl: "31536000",
+            upsert: true,
+            contentType: isAudio ? file.type : "image/webp"
+          });
+          if (error) throw error;
+          const { data } = sb.storage.from(CFG.STORAGE_BUCKET || "media").getPublicUrl(path);
+          document.getElementById(targetInputId).value = data.publicUrl;
+          if (previewImgId && document.getElementById(previewImgId)) document.getElementById(previewImgId).src = data.publicUrl;
+          showToast("Tải lên Supabase Storage thành công!");
+        } else {
+          // Local Demo fallback: DataURL
+          const reader = new FileReader();
+          reader.onload = () => {
+            document.getElementById(targetInputId).value = reader.result;
+            if (previewImgId && document.getElementById(previewImgId)) document.getElementById(previewImgId).src = reader.result;
+            showToast("Đã chèn tệp (Chế độ Demo — kết nối Supabase để lưu Cloud)");
+          };
+          reader.readAsDataURL(uploadBlob);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("Lỗi tải lên: " + (err.message || "Kiểm tra bucket 'media' trên Supabase"));
+      }
+      inputEl.value = "";
+    };
+
+    // ==================== EDITORIAL FORMATTING TOOLS ====================
+    window.wrapSelection = (taId, tag) => {
+      const ta = document.getElementById(taId);
+      const start = ta.selectionStart, end = ta.selectionEnd;
+      const sel = ta.value.substring(start, end);
+      if (!sel) return showToast("Hãy bôi đen đoạn chữ cần định dạng trước!");
+      let replacement = "";
+      if (tag === "link") {
+        const url = prompt("Nhập đường dẫn Hyperlink cho thuật ngữ \"" + sel + "\":", "https://");
+        if (!url) return;
+        replacement = `<a class="journal-link" href="${url.trim()}" target="_blank" rel="noopener">${sel}</a>`;
+      } else {
+        replacement = `<${tag}>${sel}</${tag}>`;
+      }
+      ta.value = ta.value.substring(0, start) + replacement + ta.value.substring(end);
+      ta.focus();
+      updateWordStats();
+    };
+
+    function countWords(html) {
+      const txt = String(html || "").replace(/<[^>]+>/g, " ").trim();
+      return txt ? txt.split(/\s+/).length : 0;
+    }
+
+    function updateWordStats() {
+      let total = 0;
+      PARA_META.forEach(pm => {
+        const el = document.getElementById("para_" + pm.key);
+        if (!el) return;
+        const w = countWords(el.value);
+        total += w;
+        const wc = document.getElementById("wc_" + pm.key);
+        if (wc) wc.textContent = w + " từ";
+      });
+      document.getElementById("statWords").textContent = total;
+    }
+
+    // ==================== POPULATE FORMS ====================
+    function populateAllForms() {
+      const d = DATA;
+      document.getElementById("metaStatus").value = d.meta.status || "published";
+      document.getElementById("statStatus").textContent = d.meta.status === "draft" ? "Bản nháp" : "Đã xuất bản";
+
+      // General
+      document.getElementById("gBrand").value = d.meta.brand || "";
+      document.getElementById("gCategory").value = d.meta.category || "";
+      document.getElementById("gTitle").value = d.meta.title || "";
+      document.getElementById("gShortTitle").value = d.meta.shortTitle || "";
+      document.getElementById("gDate").value = d.meta.publishDate || "";
+      document.getElementById("gSeoDesc").value = d.meta.seoDescription || "";
+      document.getElementById("gPcBanner").value = d.hero.pcBanner || "";
+      document.getElementById("prevPcBanner").src = d.hero.pcBanner || "";
+      document.getElementById("gMobBanner").value = d.hero.mobileBanner || "";
+      document.getElementById("prevMobBanner").src = d.hero.mobileBanner || "";
+      document.getElementById("gUseBannerOnly").checked = Boolean(d.hero.useImageBannerOnly);
+      document.getElementById("gVideoUrl").value = d.hero.videoUrl || "";
+      document.getElementById("gVideoPoster").value = d.hero.videoPoster || "";
+      document.getElementById("gVideoCap").value = d.hero.videoCaption || "";
+      document.getElementById("cBg").value = d.theme.bg || "#F6F8FD";
+      document.getElementById("cPrimary").value = d.theme.primary || "#0F218D";
+      document.getElementById("cBrown").value = d.theme.secondary || "#2337A8";
+      document.getElementById("cAccent").value = d.theme.accent || "#F8DEB5";
+      document.getElementById("cLink").value = d.theme.link || "#0066CC";
+      document.getElementById("gAdminPass").value = d.meta.adminPassword || "chutuanan";
+
+      renderCreditsEditor();
+      renderParagraphsEditor();
+      renderModulesEditor();
+      updateWordStats();
+    }
+
+    function renderCreditsEditor() {
+      const box = document.getElementById("creditsEditor");
+      box.innerHTML = (DATA.credits || []).map((c, i) => `
+        <div class="grid-2" style="margin-bottom:8px;align-items:center;">
+          <input class="input" data-cred-role="${i}" value="${escapeAttr(c.role)}" placeholder="Vai trò (Nội dung, Ảnh...)" />
+          <div style="display:flex;gap:6px;">
+            <input class="input" data-cred-names="${i}" value="${escapeAttr(c.names)}" placeholder="Tên thành viên" />
+            <button class="btn btn-danger btn-sm" onclick="DATA.credits.splice(${i},1);renderCreditsEditor();">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    document.getElementById("addCreditBtn").onclick = () => {
+      syncCredits();
+      DATA.credits.push({ role: "", names: "" });
+      renderCreditsEditor();
+    };
+    function syncCredits() {
+      const roles = document.querySelectorAll("[data-cred-role]");
+      const names = document.querySelectorAll("[data-cred-names]");
+      DATA.credits = Array.from(roles).map((r, i) => ({ role: r.value.trim(), names: names[i].value.trim() }));
+    }
+
+    function renderParagraphsEditor() {
+      const box = document.getElementById("paragraphsContainer");
+      box.innerHTML = PARA_META.map(pm => `
+        <div class="rep-card">
+          <div class="ed-toolbar">
+            <strong style="color:var(--primary);margin-right:8px;">${pm.label}</strong>
+            <button type="button" class="ed-btn" onclick="wrapSelection('para_${pm.key}','strong')"><b>B</b></button>
+            <button type="button" class="ed-btn" onclick="wrapSelection('para_${pm.key}','em')"><i>I</i></button>
+            <button type="button" class="ed-btn link-btn" onclick="wrapSelection('para_${pm.key}','link')">🔗 Gắn Hyperlink xanh</button>
+            <span class="word-count" id="wc_${pm.key}">0 từ</span>
+          </div>
+          <textarea class="input" id="para_${pm.key}" rows="${pm.rows}" oninput="updateWordStats()">${DATA.paragraphs[pm.key] || ""}</textarea>
+        </div>
+      `).join("");
+    }
+
+    function renderModulesEditor() {
+      const m = DATA.modules;
+      // 1. Hotspot
+      document.getElementById("mHsTitle").value = m.hotspot.title || "";
+      document.getElementById("mHsHint").value = m.hotspot.hint || "";
+      document.getElementById("mHsImg").value = m.hotspot.image || "";
+      document.getElementById("prevHsImg").src = m.hotspot.image || "";
+      document.getElementById("mHsCap").value = m.hotspot.caption || "";
+      renderHsPoints();
+
+      // 2. Collage
+      document.getElementById("mColTitle").value = m.collage.title || "";
+      document.getElementById("mColSub").value = m.collage.subtitle || "";
+      document.getElementById("mColLead").value = m.collage.leadNote || "";
+      renderCollageEditor();
+
+      // 3. Before/After
+      document.getElementById("mBaBeforeLbl").value = m.beforeAfter.beforeLabel || "";
+      document.getElementById("mBaBeforeImg").value = m.beforeAfter.beforeImg || "";
+      document.getElementById("mBaBeforeCap").value = m.beforeAfter.beforeCaption || "";
+      document.getElementById("mBaAfterLbl").value = m.beforeAfter.afterLabel || "";
+      document.getElementById("mBaAfterImg").value = m.beforeAfter.afterImg || "";
+      document.getElementById("mBaAfterCap").value = m.beforeAfter.afterCaption || "";
+
+      // 4. Audio Quotes
+      const aqKeys = [
+        { key: "artisanQuote", name: "Đoạn 7 — Phỏng vấn Nghệ nhân" },
+        { key: "btcQuote", name: "Đoạn 11 — Phỏng vấn Ban Tổ chức" },
+        { key: "eventQuote", name: "Đoạn 16 — Cảm nhận tại Sự kiện" }
+      ];
+      document.getElementById("audioQuotesEditor").innerHTML = aqKeys.map(a => {
+        const item = m[a.key];
+        return `
+          <div class="rep-card">
+            <div class="rep-head">${a.name}</div>
+            <div class="grid-2">
+              <div class="field"><label>Ảnh nhân vật</label><div class="upload-row"><input class="input" id="aq_${a.key}_img" value="${escapeAttr(item.image)}" /><label class="btn btn-outline btn-sm">📤 Ảnh<input type="file" accept="image/*" onchange="handleUpload(this,'aq_${a.key}_img')" style="display:none;" /></label></div></div>
+              <div class="field"><label>Chú thích ảnh</label><input class="input" id="aq_${a.key}_cap" value="${escapeAttr(item.imageCaption)}" /></div>
+            </div>
+            <div class="field"><label>Câu trích dẫn</label><textarea class="input" id="aq_${a.key}_quote" style="min-height:64px;">${item.quote || ""}</textarea></div>
+            <div class="grid-3">
+              <div class="field"><label>Tên nhân vật</label><input class="input" id="aq_${a.key}_author" value="${escapeAttr(item.author)}" /></div>
+              <div class="field"><label>File Audio (.mp3/.m4a)</label><div class="upload-row"><input class="input" id="aq_${a.key}_audio" value="${escapeAttr(item.audioUrl)}" placeholder="Dán link hoặc tải file" /><label class="btn btn-outline btn-sm">🎙️<input type="file" accept="audio/*" onchange="handleUpload(this,'aq_${a.key}_audio',null,true)" style="display:none;" /></label></div></div>
+              <div class="field"><label>Thời lượng (ví dụ 02:45)</label><input class="input" id="aq_${a.key}_dur" value="${escapeAttr(item.audioDuration)}" /></div>
+            </div>
+            <div class="field"><label>Ghi chú nguồn thu âm</label><input class="input" id="aq_${a.key}_src" value="${escapeAttr(item.sourceNote)}" /></div>
+          </div>
+        `;
+      }).join("");
+
+      // 5. Concert Overlay
+      document.getElementById("mCoImg").value = m.concertOverlay.image || "";
+      document.getElementById("mCoText").value = m.concertOverlay.text || "";
+      document.getElementById("mCoCap").value = m.concertOverlay.caption || "";
+
+      // 6. Toggle
+      const tg = m.toggleGap;
+      document.getElementById("mTgHead").value = tg.heading || "";
+      document.getElementById("mTgSub").value = tg.subheading || "";
+      document.getElementById("mTgSkimTitle").value = tg.skim.title || "";
+      document.getElementById("mTgSkimImg").value = tg.skim.image || "";
+      document.getElementById("mTgSkimCap").value = tg.skim.caption || "";
+      document.getElementById("mTgSkimP1").value = tg.skim.p1 || "";
+      document.getElementById("mTgSkimP2").value = tg.skim.p2 || "";
+      document.getElementById("mTgDeepTitle").value = tg.deep.title || "";
+      document.getElementById("mTgDeepImg").value = tg.deep.image || "";
+      document.getElementById("mTgDeepCap").value = tg.deep.caption || "";
+      document.getElementById("tgDeepPointsEditor").innerHTML = (tg.deep.points || []).map((pt, i) => `
+        <div class="field">
+          <label>Ý phân tích ${i+1}</label>
+          <input class="input" id="tg_dp_t_${i}" value="${escapeAttr(pt.title)}" style="margin-bottom:5px;" />
+          <input class="input" id="tg_dp_d_${i}" value="${escapeAttr(pt.desc)}" />
+        </div>
+      `).join("");
+
+      // 7. Project Zoom
+      document.getElementById("mZoomImg").value = m.projectZoom.image || "";
+      document.getElementById("mZoomCap").value = m.projectZoom.caption || "";
+
+      // 8. Timeline & 9. Carousel
+      renderTimelineEditor();
+      renderCarouselEditor();
+    }
+
+    function renderHsPoints() {
+      const box = document.getElementById("hsPointsEditor");
+      box.innerHTML = (DATA.modules.hotspot.points || []).map((p, i) => `
+        <div class="rep-card">
+          <div class="rep-head"><span>Điểm (+): ${p.title || "Mới"}</span><button class="btn btn-danger btn-sm" onclick="syncHsPoints();DATA.modules.hotspot.points.splice(${i},1);renderHsPoints();">Xóa</button></div>
+          <div class="grid-3">
+            <div class="field"><label>Tên bộ phận</label><input class="input" data-hs-t="${i}" value="${escapeAttr(p.title)}" /></div>
+            <div class="field"><label>Tọa độ ngang X (%)</label><input type="number" min="0" max="100" class="input" data-hs-x="${i}" value="${p.x}" /></div>
+            <div class="field"><label>Tọa độ dọc Y (%)</label><input type="number" min="0" max="100" class="input" data-hs-y="${i}" value="${p.y}" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Mô tả chi tiết</label><input class="input" data-hs-d="${i}" value="${escapeAttr(p.desc)}" /></div>
+            <div class="field"><label>Link Audio mẫu</label><div class="upload-row"><input class="input" id="hs_au_${i}" data-hs-a="${i}" value="${escapeAttr(p.audioUrl)}" /><label class="btn btn-outline btn-sm">🎙️<input type="file" accept="audio/*" onchange="handleUpload(this,'hs_au_${i}',null,true)" style="display:none;" /></label></div></div>
+          </div>
+        </div>
+      `).join("");
+    }
+    function syncHsPoints() {
+      const titles = document.querySelectorAll("[data-hs-t]");
+      DATA.modules.hotspot.points = Array.from(titles).map((el, i) => ({
+        id: "pt-" + i,
+        title: el.value.trim(),
+        x: Number(document.querySelector(`[data-hs-x="${i}"]`).value) || 50,
+        y: Number(document.querySelector(`[data-hs-y="${i}"]`).value) || 50,
+        desc: document.querySelector(`[data-hs-d="${i}"]`).value.trim(),
+        audioUrl: document.querySelector(`[data-hs-a="${i}"]`).value.trim()
+      }));
+    }
+    document.getElementById("addHsPointBtn").onclick = () => { syncHsPoints(); DATA.modules.hotspot.points.push({ id: "new", x: 50, y: 50, title: "Bộ phận mới", desc: "", audioUrl: "" }); renderHsPoints(); };
+
+    function renderCollageEditor() {
+      const box = document.getElementById("collageEditor");
+      box.innerHTML = (DATA.modules.collage.images || []).map((img, i) => `
+        <div class="rep-card">
+          <div class="rep-head"><span>Ảnh Collage #${i+1}</span><button class="btn btn-danger btn-sm" onclick="syncCollage();DATA.modules.collage.images.splice(${i},1);renderCollageEditor();">Xóa</button></div>
+          <div class="grid-2">
+            <div class="field"><label>Ảnh</label><div class="upload-row"><input class="input" id="col_u_${i}" data-col-u="${i}" value="${escapeAttr(img.url)}" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'col_u_${i}')" style="display:none;" /></label></div></div>
+            <div class="field"><label>Chú thích ảnh</label><input class="input" data-col-c="${i}" value="${escapeAttr(img.caption)}" /></div>
+          </div>
+        </div>
+      `).join("");
+    }
+    function syncCollage() {
+      const urls = document.querySelectorAll("[data-col-u]");
+      DATA.modules.collage.images = Array.from(urls).map((el, i) => ({ url: el.value.trim(), caption: document.querySelector(`[data-col-c="${i}"]`).value.trim() }));
+    }
+    document.getElementById("addColImgBtn").onclick = () => { syncCollage(); DATA.modules.collage.images.push({ url: "", caption: "" }); renderCollageEditor(); };
+
+    function renderTimelineEditor() {
+      const box = document.getElementById("timelineEditor");
+      box.innerHTML = (DATA.modules.timeline || []).map((t, i) => `
+        <div class="rep-card">
+          <div class="rep-head"><span>Mốc #${i+1}</span><button class="btn btn-danger btn-sm" onclick="syncTimeline();DATA.modules.timeline.splice(${i},1);renderTimelineEditor();">Xóa</button></div>
+          <div class="grid-3">
+            <div class="field"><label>Số thứ tự</label><input class="input" data-tl-s="${i}" value="${escapeAttr(t.step || String(i+1))}" /></div>
+            <div class="field"><label>Ảnh mốc</label><div class="upload-row"><input class="input" id="tl_u_${i}" data-tl-u="${i}" value="${escapeAttr(t.image)}" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'tl_u_${i}')" style="display:none;" /></label></div></div>
+            <div class="field"><label>Chú thích</label><input class="input" data-tl-c="${i}" value="${escapeAttr(t.caption)}" /></div>
+          </div>
+        </div>
+      `).join("");
+    }
+    function syncTimeline() {
+      const steps = document.querySelectorAll("[data-tl-s]");
+      DATA.modules.timeline = Array.from(steps).map((el, i) => ({ step: el.value.trim(), image: document.querySelector(`[data-tl-u="${i}"]`).value.trim(), caption: document.querySelector(`[data-tl-c="${i}"]`).value.trim() }));
+    }
+    document.getElementById("addTlBtn").onclick = () => { syncTimeline(); DATA.modules.timeline.push({ step: String(DATA.modules.timeline.length + 1), image: "", caption: "" }); renderTimelineEditor(); };
+
+    function renderCarouselEditor() {
+      const box = document.getElementById("carouselEditor");
+      box.innerHTML = (DATA.modules.carousel || []).map((c, i) => `
+        <div class="rep-card">
+          <div class="rep-head"><span>Ảnh lướt #${i+1}</span><button class="btn btn-danger btn-sm" onclick="syncCarousel();DATA.modules.carousel.splice(${i},1);renderCarouselEditor();">Xóa</button></div>
+          <div class="grid-2">
+            <div class="field"><label>Ảnh</label><div class="upload-row"><input class="input" id="car_u_${i}" data-car-u="${i}" value="${escapeAttr(c.url)}" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'car_u_${i}')" style="display:none;" /></label></div></div>
+            <div class="field"><label>Chú thích ảnh</label><input class="input" data-car-c="${i}" value="${escapeAttr(c.caption)}" /></div>
+          </div>
+        </div>
+      `).join("");
+    }
+    function syncCarousel() {
+      const urls = document.querySelectorAll("[data-car-u]");
+      DATA.modules.carousel = Array.from(urls).map((el, i) => ({ url: el.value.trim(), caption: document.querySelector(`[data-car-c="${i}"]`).value.trim() }));
+    }
+    document.getElementById("addCarBtn").onclick = () => { syncCarousel(); DATA.modules.carousel.push({ url: "", caption: "" }); renderCarouselEditor(); };
+
+    // ==================== COLLECT & SAVE ====================
+    function collectAllFormData() {
+      DATA.meta.status = document.getElementById("metaStatus").value;
+      DATA.meta.brand = document.getElementById("gBrand").value.trim();
+      DATA.meta.category = document.getElementById("gCategory").value.trim();
+      DATA.meta.title = document.getElementById("gTitle").value.trim();
+      DATA.meta.shortTitle = document.getElementById("gShortTitle").value.trim();
+      DATA.meta.publishDate = document.getElementById("gDate").value.trim();
+      DATA.meta.seoDescription = document.getElementById("gSeoDesc").value.trim();
+      DATA.meta.adminPassword = document.getElementById("gAdminPass").value.trim() || "chutuanan";
+
+      DATA.hero.pcBanner = document.getElementById("gPcBanner").value.trim();
+      DATA.hero.mobileBanner = document.getElementById("gMobBanner").value.trim();
+      DATA.hero.useImageBannerOnly = document.getElementById("gUseBannerOnly").checked;
+      DATA.hero.videoUrl = document.getElementById("gVideoUrl").value.trim();
+      DATA.hero.videoPoster = document.getElementById("gVideoPoster").value.trim();
+      DATA.hero.videoCaption = document.getElementById("gVideoCap").value.trim();
+
+      DATA.theme.bg = document.getElementById("cBg").value;
+      DATA.theme.primary = document.getElementById("cPrimary").value;
+      DATA.theme.secondary = document.getElementById("cBrown").value;
+      DATA.theme.accent = document.getElementById("cAccent").value;
+      DATA.theme.link = document.getElementById("cLink").value;
+
+      syncCredits();
+      PARA_META.forEach(pm => { DATA.paragraphs[pm.key] = document.getElementById("para_" + pm.key).value; });
+
+      const m = DATA.modules;
+      m.hotspot.title = document.getElementById("mHsTitle").value.trim();
+      m.hotspot.hint = document.getElementById("mHsHint").value.trim();
+      m.hotspot.image = document.getElementById("mHsImg").value.trim();
+      m.hotspot.caption = document.getElementById("mHsCap").value.trim();
+      syncHsPoints();
+
+      m.collage.title = document.getElementById("mColTitle").value.trim();
+      m.collage.subtitle = document.getElementById("mColSub").value.trim();
+      m.collage.leadNote = document.getElementById("mColLead").value.trim();
+      syncCollage();
+
+      m.beforeAfter.beforeLabel = document.getElementById("mBaBeforeLbl").value.trim();
+      m.beforeAfter.beforeImg = document.getElementById("mBaBeforeImg").value.trim();
+      m.beforeAfter.beforeCaption = document.getElementById("mBaBeforeCap").value.trim();
+      m.beforeAfter.afterLabel = document.getElementById("mBaAfterLbl").value.trim();
+      m.beforeAfter.afterImg = document.getElementById("mBaAfterImg").value.trim();
+      m.beforeAfter.afterCaption = document.getElementById("mBaAfterCap").value.trim();
+
+      ["artisanQuote", "btcQuote", "eventQuote"].forEach(k => {
+        m[k].image = document.getElementById(`aq_${k}_img`).value.trim();
+        m[k].imageCaption = document.getElementById(`aq_${k}_cap`).value.trim();
+        m[k].quote = document.getElementById(`aq_${k}_quote`).value.trim();
+        m[k].author = document.getElementById(`aq_${k}_author`).value.trim();
+        m[k].audioUrl = document.getElementById(`aq_${k}_audio`).value.trim();
+        m[k].audioDuration = document.getElementById(`aq_${k}_dur`).value.trim();
+        m[k].sourceNote = document.getElementById(`aq_${k}_src`).value.trim();
+      });
+
+      m.concertOverlay.image = document.getElementById("mCoImg").value.trim();
+      m.concertOverlay.text = document.getElementById("mCoText").value.trim();
+      m.concertOverlay.caption = document.getElementById("mCoCap").value.trim();
+
+      m.toggleGap.heading = document.getElementById("mTgHead").value.trim();
+      m.toggleGap.subheading = document.getElementById("mTgSub").value.trim();
+      m.toggleGap.skim.title = document.getElementById("mTgSkimTitle").value.trim();
+      m.toggleGap.skim.image = document.getElementById("mTgSkimImg").value.trim();
+      m.toggleGap.skim.caption = document.getElementById("mTgSkimCap").value.trim();
+      m.toggleGap.skim.p1 = document.getElementById("mTgSkimP1").value.trim();
+      m.toggleGap.skim.p2 = document.getElementById("mTgSkimP2").value.trim();
+      m.toggleGap.deep.title = document.getElementById("mTgDeepTitle").value.trim();
+      m.toggleGap.deep.image = document.getElementById("mTgDeepImg").value.trim();
+      m.toggleGap.deep.caption = document.getElementById("mTgDeepCap").value.trim();
+      m.toggleGap.deep.points = (m.toggleGap.deep.points || []).map((_, i) => ({
+        title: document.getElementById(`tg_dp_t_${i}`).value.trim(),
+        desc: document.getElementById(`tg_dp_d_${i}`).value.trim()
+      }));
+
+      m.projectZoom.image = document.getElementById("mZoomImg").value.trim();
+      m.projectZoom.caption = document.getElementById("mZoomCap").value.trim();
+      syncTimeline();
+      syncCarousel();
+      return DATA;
+    }
+
+    document.getElementById("btnPreviewPc").onclick = () => {
+      collectAllFormData();
+      localStorage.setItem(DRAFT_PREVIEW_KEY, JSON.stringify(DATA));
+      window.open("./index.html?preview=1", "_blank");
+    };
+
+    document.getElementById("btnSaveAll").onclick = async () => {
+      collectAllFormData();
+      const note = document.getElementById("saveNote").value.trim() || "Cập nhật nội dung & cấu hình";
+      localStorage.setItem(CACHE_KEY, JSON.stringify(DATA));
+      document.getElementById("statStatus").textContent = DATA.meta.status === "draft" ? "Bản nháp" : "Đã xuất bản";
+
+      if (sb) {
+        const { error } = await sb.from("site_config").upsert({
+          slug: CFG.SITE_SLUG,
+          status: DATA.meta.status,
+          data: DATA,
+          updated_at: new Date().toISOString()
+        });
+        if (error) {
+          showToast("Lỗi lưu Supabase: " + error.message);
+          return;
+        }
+        await sb.from("edit_logs").insert({ editor: CURRENT_EDITOR, action: "Lưu & Xuất bản", summary: note });
+        showToast("Đã lưu lên Supabase thành công!");
+      } else {
+        const logs = JSON.parse(localStorage.getItem(LOCAL_LOGS_KEY) || "[]");
+        logs.unshift({ created_at: new Date().toISOString(), editor: CURRENT_EDITOR, summary: note });
+        localStorage.setItem(LOCAL_LOGS_KEY, JSON.stringify(logs.slice(0, 30)));
+        showToast("Đã lưu tạm vào trình duyệt (Chế độ Demo)!");
+      }
+      document.getElementById("saveNote").value = "";
+      loadLogs();
+    };
+
+    // Export / Import / Reset
+    document.getElementById("btnExportJson").onclick = () => {
+      collectAllFormData();
+      const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `megastory-hat-then-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    };
+    document.getElementById("importJsonInput").onchange = e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          DATA = deepMerge(window.DEFAULT_DATA, JSON.parse(r.result));
+          populateAllForms();
+          showToast("Đã nhập bản sao lưu! Hãy bấm 'Lưu & Xuất bản' để áp dụng.");
+        } catch (err) { showToast("Tệp JSON không hợp lệ!"); }
+      };
+      r.readAsText(f);
+    };
+    document.getElementById("btnResetDefault").onclick = () => {
+      if (!confirm("Khôi phục toàn bộ về dữ liệu mẫu ban đầu?")) return;
+      DATA = structuredClone(window.DEFAULT_DATA);
+      populateAllForms();
+      showToast("Đã khôi phục dữ liệu mẫu. Bấm Lưu để ghi đè.");
+    };
+
+    // ==================== EDIT LOGS ====================
+    async function loadLogs() {
+      let logs = [];
+      if (sb) {
+        const { data } = await sb.from("edit_logs").select("*").order("created_at", { ascending: false }).limit(20);
+        if (data) logs = data;
+      } else {
+        logs = JSON.parse(localStorage.getItem(LOCAL_LOGS_KEY) || "[]");
+      }
+      const tbody = document.getElementById("logsTableBody");
+      if (!logs.length) {
+        tbody.innerHTML = `<tr><td colspan="3" style="color:#888;">Chưa có lịch sử chỉnh sửa.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = logs.map(l => `
+        <tr>
+          <td>${new Date(l.created_at).toLocaleString("vi-VN")}</td>
+          <td><strong>${escapeAttr(l.editor)}</strong></td>
+          <td>${escapeAttr(l.summary || l.action)}</td>
+        </tr>
+      `).join("");
+    }
+
+    // ==================== COMMENTS MODERATION ====================
+    async function loadAdminComments() {
+      let rows = [];
+      if (sb) {
+        const { data } = await sb.from("comments").select("*").order("created_at", { ascending: false });
+        if (data) rows = data;
+      } else {
+        rows = JSON.parse(localStorage.getItem(LOCAL_COMMENTS_KEY) || "[]");
+      }
+      document.getElementById("statComments").textContent = rows.length;
+      const tbody = document.getElementById("adminCmBody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:#888;">Chưa có bình luận nào.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(c => `
+        <tr>
+          <td><strong>${escapeAttr(c.author)}</strong>${c.is_admin ? '<br><span style="color:#991B1B;font-size:11px;font-weight:700;">Ban Biên Tập</span>' : ""}<br><span style="font-size:11px;color:#888;">${new Date(c.created_at).toLocaleString("vi-VN")}</span></td>
+          <td style="max-width:340px;">${escapeAttr(c.content)}</td>
+          <td>${c.likes || 0}</td>
+          <td>
+            ${c.is_pinned ? '<span class="status-pill pill-amber">📌 Ghim</span> ' : ""}
+            ${c.is_hidden ? '<span class="status-pill" style="background:#FEE2E2;color:#991B1B;">Đang ẩn</span>' : '<span class="status-pill pill-green">Hiển thị</span>'}
+          </td>
+          <td style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="modComment(${c.id}, {is_pinned: ${!c.is_pinned}})">${c.is_pinned ? "Bỏ ghim" : "Ghim"}</button>
+            <button class="btn btn-outline btn-sm" onclick="modComment(${c.id}, {is_hidden: ${!c.is_hidden}})">${c.is_hidden ? "Hiện" : "Ẩn"}</button>
+            <button class="btn btn-outline btn-sm" onclick="adminReply(${c.parent_id || c.id})">Trả lời</button>
+            <button class="btn btn-danger btn-sm" onclick="delComment(${c.id})">Xóa</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    window.modComment = async (id, patch) => {
+      if (sb) {
+        await sb.from("comments").update(patch).eq("id", id);
+      } else {
+        const rows = JSON.parse(localStorage.getItem(LOCAL_COMMENTS_KEY) || "[]");
+        const item = rows.find(r => r.id === id);
+        if (item) Object.assign(item, patch);
+        localStorage.setItem(LOCAL_COMMENTS_KEY, JSON.stringify(rows));
+      }
+      showToast("Đã cập nhật trạng thái bình luận");
+      loadAdminComments();
+    };
+
+    window.delComment = async id => {
+      if (!confirm("Xóa vĩnh viễn bình luận này?")) return;
+      if (sb) {
+        await sb.from("comments").delete().eq("id", id);
+      } else {
+        let rows = JSON.parse(localStorage.getItem(LOCAL_COMMENTS_KEY) || "[]");
+        rows = rows.filter(r => r.id !== id && r.parent_id !== id);
+        localStorage.setItem(LOCAL_COMMENTS_KEY, JSON.stringify(rows));
+      }
+      showToast("Đã xóa bình luận");
+      loadAdminComments();
+    };
+
+    window.adminReply = async parentId => {
+      const text = prompt("Nhập phản hồi dưới danh nghĩa Ban Biên Tập:");
+      if (!text || !text.trim()) return;
+      const payload = { parent_id: parentId, author: "Ban Biên Tập", content: text.trim(), likes: 0, is_admin: true, is_pinned: false, is_hidden: false };
+      if (sb) {
+        await sb.from("comments").insert(payload);
+      } else {
+        const rows = JSON.parse(localStorage.getItem(LOCAL_COMMENTS_KEY) || "[]");
+        rows.unshift({ ...payload, id: Date.now(), created_at: new Date().toISOString() });
+        localStorage.setItem(LOCAL_COMMENTS_KEY, JSON.stringify(rows));
+      }
+      showToast("Đã gửi phản hồi Ban Biên Tập!");
+      loadAdminComments();
+    };
+
+    document.getElementById("btnReloadCm").onclick = loadAdminComments;
+  </script>
+</body>
+</html>
