@@ -384,7 +384,14 @@
           </div>
 
           <div class="card">
-            <h2>Bảng màu giao diện & Đổi mật khẩu Admin</h2>
+            <h2>Kiểu nền giao diện, Bảng màu & Mật khẩu Admin</h2>
+            <div class="field">
+              <label>Kiểu nền tổng thể của trang đọc báo</label>
+              <select class="input" id="cBgStyle">
+                <option value="indigo-starry">Chàm lam đêm sao xuyên suốt (Mặc định — Hòa quyện bộ Asset vàng kem)</option>
+                <option value="white-indigo">Nền trắng đan xen xanh lam (Kiểu tạp chí sáng bản cũ)</option>
+              </select>
+            </div>
             <div class="grid-4">
               <div class="field"><label>Nền trang đọc</label><input type="color" class="input" id="cBg" style="height:40px;padding:4px;" /></div>
               <div class="field"><label>Chàm lam đậm (Chủ đạo)</label><input type="color" class="input" id="cPrimary" style="height:40px;padding:4px;" /></div>
@@ -814,6 +821,7 @@
       document.getElementById("gVideoUrl").value = d.hero.videoUrl || "";
       document.getElementById("gVideoPoster").value = d.hero.videoPoster || "";
       document.getElementById("gVideoCap").value = d.hero.videoCaption || "";
+      document.getElementById("cBgStyle").value = (d.theme && d.theme.bgStyle) || "indigo-starry";
       document.getElementById("cBg").value = d.theme.bg || "#F6F8FD";
       document.getElementById("cPrimary").value = d.theme.primary || "#0F218D";
       document.getElementById("cBrown").value = d.theme.secondary || "#2337A8";
@@ -1053,6 +1061,7 @@
       DATA.hero.videoPoster = document.getElementById("gVideoPoster").value.trim();
       DATA.hero.videoCaption = document.getElementById("gVideoCap").value.trim();
 
+      DATA.theme.bgStyle = document.getElementById("cBgStyle").value;
       DATA.theme.bg = document.getElementById("cBg").value;
       DATA.theme.primary = document.getElementById("cPrimary").value;
       DATA.theme.secondary = document.getElementById("cBrown").value;

@@ -1,7 +1,8 @@
 /**
- * CẤU HÌNH CHUNG CHO MEGA STORY & TRANG QUẢN TRỊ (ADMIN CMS)
- * ==========================================================
- * Bảng màu & phong cách đồng bộ theo bộ nhận diện Chàm Lam Đêm Sao & Vàng Kem Đàn Tính.
+ * CẤU HÌNH CHUNG CHO MEGA STORY & TRANG QUẢN TRỊ (ADMIN CMS) — V4
+ * ===============================================================
+ * Tích hợp đầy đủ bộ Asset thiết kế (Tít phụ đàn tính, Ngôi sao ngăn cách,
+ * Đàn tính 5 điểm chạm, Collage nghi lễ, Concert Hoàng Dũng, Toggle Lướt qua/Hiểu sâu).
  */
 
 window.APP_CONFIG = {
@@ -25,20 +26,27 @@ window.DEFAULT_DATA = {
     publishDate: "Tháng 12, 2026"
   },
   theme: {
-    bg: "#F6F8FD",          // Nền trắng ánh lam dịu mắt
-    primary: "#0F218D",     // Chàm lam đậm (đầu dải màu)
-    secondary: "#2337A8",   // Lam cobalt giữa dải màu
-    lightBlue: "#4155CE",   // Lam sáng cuối dải màu
-    accent: "#F8DEB5",      // Vàng kem ánh đàn tính & chữ tiêu đề
-    link: "#0066CC"         // Xanh dương báo chí cho Hyperlink thuật ngữ
+    bgStyle: "indigo-starry", // 'indigo-starry' (Chàm lam đêm sao hòa quyện) | 'white-indigo' (Trắng đan xanh bản cũ)
+    bg: "#F6F8FD",            // Màu nền sáng (dùng khi chọn chế độ Trắng đan xanh)
+    primary: "#0F218D",       // Chàm lam đậm
+    secondary: "#2337A8",     // Lam cobalt
+    lightBlue: "#4155CE",     // Lam sáng
+    accent: "#F8DEB5",        // Vàng kem ánh đàn tính
+    link: "#7DD3FC"           // Xanh sáng cho Hyperlink (tự chuyển #0066CC ở chế độ nền trắng)
   },
   hero: {
     pcBanner: "./assets/hero-pc.webp",
-    mobileBanner: "./assets/hero-pc.webp", // Thay bằng ảnh trong thư mục 'size điện thoại' qua Trang Quản trị
-    useImageBannerOnly: true, // Ảnh đầu trang đã thiết kế sẵn chữ tiêu đề
-    videoUrl: "", // Hỗ trợ link YouTube (https://www.youtube.com/watch?v=...) hoặc link .mp4
+    mobileBanner: "./assets/hero-pc.webp",
+    useImageBannerOnly: true,
+    videoUrl: "",
     videoPoster: "./assets/hero-pc.webp",
     videoCaption: "Video: Thanh âm đàn tính và làn điệu hát Then ngân vang giữa không gian sinh hoạt văn hóa cộng đồng."
+  },
+  designAssets: {
+    dividerStar: "./assets/divider-star.webp",
+    sub1Img: "./assets/title-part1.webp",
+    sub2Img: "./assets/title-part2.webp",
+    sub3Img: "./assets/title-part3.webp"
   },
   paragraphs: {
     p1: "Đi qua chiều sâu thiêng liêng của <a class=\"journal-link\" href=\"https://vi.wikipedia.org/wiki/H%C3%A1t_then\" target=\"_blank\" rel=\"noopener\">Thực hành Then</a> và tiếng <a class=\"journal-link\" href=\"https://vi.wikipedia.org/wiki/%C4%90%C3%A0n_t%C3%ADnh\" target=\"_blank\" rel=\"noopener\">đàn tính</a>, bài viết nhìn vào cách dòng chảy di sản ấy đang chuyển động hôm nay — từ những nếp nhà sàn bản làng đến những không gian trải nghiệm đang nỗ lực đưa di sản đến gần hơn với công chúng trẻ.",
@@ -66,64 +74,67 @@ window.DEFAULT_DATA = {
   modules: {
     hotspot: {
       title: "Hát Then — Đàn Tính: Âm vang cội nguồn",
-      hint: "Chạm vào các điểm (+) trên ảnh để khám phá cấu tạo đàn tính",
-      image: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1200&q=80",
+      hint: "Chạm vào 5 điểm (+) trên cây đàn tính để khám phá cấu tạo",
+      image: "./assets/dan-tinh-hotspot.webp",
       caption: "Ảnh: Cây đàn tính truyền thống — nhạc cụ linh hồn không thể thiếu trong Thực hành Then của người Tày, Nùng, Thái.",
       points: [
         {
-          id: "bau-dan",
-          x: 34,
-          y: 66,
-          title: "Bầu đàn tính",
-          desc: "Làm từ quả bầu khô tự nhiên được chọn kỹ, khoét rỗng và phơi khô để tạo độ vang trầm ấm, mộc mạc đặc trưng của làn điệu Then.",
-          audioUrl: ""
-        },
-        {
-          id: "mat-dan",
-          x: 24,
-          y: 52,
-          title: "Mặt đàn (Gỗ vông)",
-          desc: "Thường làm bằng gỗ vông hoặc gỗ nhẹ, bào mỏng dán kín miệng bầu, có khoét các lỗ thoát âm nhỏ tạo nên âm sắc thanh thoát.",
+          id: "dau-dan",
+          x: 8.6,
+          y: 22.8,
+          title: "Đầu đàn & Trục lên dây",
+          desc: "Chạm khắc tinh tế ở đầu cần, gắn 2 hoặc 3 trục gỗ (tính tẩu) để căng chỉnh cao độ của dây đàn sao cho hòa quyện với giọng hát Then.",
           audioUrl: ""
         },
         {
           id: "can-dan",
-          x: 56,
-          y: 44,
-          title: "Cần đàn",
-          desc: "Thon dài, làm từ gỗ thừng mực hoặc gỗ dâu tằm, không chia phím cứng để nghệ nhân tự do luyến láy theo từng cung bậc giọng hát.",
+          x: 42.5,
+          y: 42.6,
+          title: "Cần đàn (Gỗ dâu / thừng mực)",
+          desc: "Thon dài, nhẵn bóng và không chia phím cứng, giúp nghệ nhân tự do vuốt, nhấn và luyến láy mềm mại theo từng làn điệu cổ.",
           audioUrl: ""
         },
         {
-          id: "dau-dan",
-          x: 78,
-          y: 26,
-          title: "Đầu đàn & Khóa lên dây",
-          desc: "Chạm khắc tinh tế hình đầu chim hoặc hoa văn cổ, gắn 2 hoặc 3 trục lên dây (tính tẩu) cùng chùm tua rua ngũ sắc rực rỡ.",
+          id: "mat-dan",
+          x: 89.2,
+          y: 54.0,
+          title: "Mặt đàn (Gỗ vông)",
+          desc: "Làm từ gỗ vông nhẹ bào mỏng, dán kín miệng bầu đàn, có độ đàn hồi âm học cao giúp khuếch đại tiếng dây tơ thanh thoát.",
+          audioUrl: ""
+        },
+        {
+          id: "chot-day",
+          x: 94.8,
+          y: 74.5,
+          title: "Chốt giữ dây & Đuôi đàn",
+          desc: "Điểm neo cố định các dây đàn chạy dọc từ đầu cần qua ngựa đàn, giữ độ căng ổn định trong suốt quá trình trình diễn.",
+          audioUrl: ""
+        },
+        {
+          id: "bau-dan",
+          x: 78.7,
+          y: 79.2,
+          title: "Bầu đàn tính",
+          desc: "Làm từ quả bầu khô tự nhiên được chọn kỹ, khoét rỗng và phơi khô tạo hộp cộng hưởng cho âm sắc trầm ấm, mộc mạc đặc trưng.",
           audioUrl: ""
         }
       ]
     },
     collage: {
+      useDesignedImage: true,
+      designedImage: "./assets/collage-nghi-le.webp",
+      designedCaption: "Ảnh tư liệu: Hát Then trong các nghi lễ truyền thống của đồng bào Tày, Nùng, Thái.",
       title: "HÁT THEN TRONG CÁC NGHI LỄ",
       subtitle: "DI SẢN VĂN HÓA PHI VẬT THỂ ĐẠI DIỆN CỦA NHÂN LOẠI",
       leadNote: "Từ lễ cầu an, mừng nhà mới đến hội Lồng Tồng đầu xuân, tiếng đàn tính và câu hát Then luôn giữ vai trò kết nối cộng đồng.",
       images: [
         {
           url: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=900&q=80",
-          caption: "Không gian lễ hội bản làng rộn ràng sắc áo chàm truyền thống của đồng bào vùng cao."
+          caption: "Không gian lễ hội bản làng rộn ràng sắc áo chàm truyền thống."
         },
         {
           url: "https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=900&q=80",
-          caption: "Các nghệ nhân thực hành nghi lễ hát Then với đàn tính và chùm xóc nhạc."
-        },
-        {
-          url: "https://images.unsplash.com/photo-1504457047772-27faf1c00561?auto=format&fit=crop&w=900&q=80",
-          caption: "Đông đảo người dân và thế hệ trẻ cùng quây quần lắng nghe làn điệu cổ truyền."
-        },
-        {
-          url: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=80",
-          caption: "Nét đẹp văn hóa gắn kết cộng đồng qua nhiều thế hệ tại các bản làng Việt Bắc."
+          caption: "Các nghệ nhân thực hành nghi lễ hát Then với đàn tính."
         }
       ]
     },
@@ -147,9 +158,11 @@ window.DEFAULT_DATA = {
       sourceNote: "Thu âm thực tế tại bản người Tày — Tư liệu nhóm tác giả thực hiện."
     },
     concertOverlay: {
-      image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1400&q=80",
-      text: "Trên sân khấu âm nhạc trước hàng nghìn khán giả trẻ, khoảnh khắc ca sĩ mời mẹ bước lên cất cao làn điệu hát Then mộc mạc đã khiến cả khán phòng lặng đi rồi vỡ òa. Không cần kỹ xảo cầu kỳ, chính sự chân thật của âm nhạc cội nguồn đã tạo nên sợi dây đồng cảm mạnh mẽ nhất với thế hệ Gen Z.",
-      caption: "Khoảnh khắc giao thoa đầy xúc động giữa âm nhạc hiện đại và làn điệu hát Then trên sân khấu."
+      image: "./assets/concert-hoang-dung.webp",
+      overlayImage: "./assets/concert-text-box.webp",
+      useOverlayImage: true,
+      text: "Hoàng Dũng cùng mẹ - nghệ nhân Hoàng Thị Chiên - và Tốp Then Suối Ngàn biểu diễn “Tích tịch tình tang” tại Anh trai vượt ngàn chông gai, đưa đàn tính và lời Then lên sân khấu giải trí đương đại.",
+      caption: "Hoàng Dũng cùng mẹ — nghệ nhân Hoàng Thị Chiên — và Tốp Then Suối Ngàn trên sân khấu Anh trai vượt ngàn chông gai."
     },
     btcQuote: {
       tag: "GÓC NHÌN NGƯỜI TRẺ / PHỎNG VẤN BTC",
@@ -163,33 +176,32 @@ window.DEFAULT_DATA = {
       sourceNote: "Ghi âm phỏng vấn trực tiếp tại Hà Nội — Nhóm tác giả thực hiện."
     },
     toggleGap: {
+      useDesignedCards: true,
+      skimCardImg: "./assets/toggle-skim-card.webp",
+      deepCardImg: "./assets/toggle-deep-card.webp",
       heading: "KHOẢNG CÁCH TIẾP CẬN",
       subheading: "Trải nghiệm nhanh trên mạng xã hội vs. Chiều sâu di sản",
       skimTabLabel: "Lướt qua",
       deepTabLabel: "Hiểu sâu",
       skim: {
-        title: "Chỉ chạm vào bề mặt",
-        image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=80",
-        p1: "Những đoạn clip ngắn 15–30 giây trên mạng xã hội dễ cuốn hút người nghe trẻ nhờ giai điệu bắt tai tức thì, nhưng thường bị bóc tách khỏi ngữ cảnh nghi lễ và chiều sâu văn hóa.",
-        p2: "Tiếp nhận chớp nhoáng khiến người nghe dễ lướt qua mà chưa kịp hiểu ý nghĩa lời Then hay câu chuyện đằng sau tiếng đàn tính.",
-        caption: "Mô phỏng trải nghiệm lướt xem nội dung ngắn trên nền tảng số."
+        title: "Biết đến nhưng chưa thực sự thấu hiểu",
+        image: "./assets/concert-hoang-dung.webp",
+        p1: "Hát Then ngày nay có thể dễ dàng tiếp cận người trẻ thông qua những video ngắn, trích đoạn biểu diễn trên mạng xã hội.",
+        p2: "Người xem có thể bị thu hút bởi tiếng đàn tính, giai điệu và trang phục truyền thống, nhưng những nội dung ngắn đôi khi chỉ mang đến cái nhìn bề nổi.",
+        caption: "Tiếp cận nhanh qua mạng xã hội."
       },
       deep: {
-        title: "Hát Then – Đàn Tính: Khi tiếng đàn chạm vào chiều sâu ngữ cảnh",
-        image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=80",
+        title: "Hiểu tới nơi",
+        image: "./assets/toggle-deep-card.webp",
         caption: "Nghệ nhân gảy đàn tính trong không gian trải nghiệm Then truyền thống.",
         points: [
           {
-            title: "Ngữ cảnh & Bản sắc",
-            desc: "Lời Then cổ không chỉ là câu hát, mà là câu chuyện kết nối con người, bản làng và trời đất ('Then' có nghĩa là 'Thiên')."
+            title: "Từ tiếp xúc đến thấu hiểu",
+            desc: "Khi chủ động tìm hiểu sâu hơn về Hát Then, người xem có cơ hội khám phá nguồn gốc, quá trình hình thành và ý nghĩa lời ca."
           },
           {
-            title: "Ý nghĩa lời ca",
-            desc: "Mỗi câu chữ gửi gắm ước vọng bình an, cầu mùa, đạo lý sống qua ngôn ngữ mộc mạc của đồng bào Tày, Nùng, Thái."
-          },
-          {
-            title: "Điểm chạm thực tế",
-            desc: "Trải nghiệm trực tiếp giúp thấu hiểu âm vang mộc mạc của dây tơ, thay vì chỉ nghe lướt qua những đoạn âm thanh ngắn trên mạng xã hội."
+            title: "Trải nghiệm trực tiếp",
+            desc: "Trực tiếp lắng nghe nghệ nhân biểu diễn, quan sát và trải nghiệm di sản giúp cảm nhận rõ những giá trị văn hóa trọn vẹn."
           }
         ]
       }

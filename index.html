@@ -1347,6 +1347,222 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+
+    /* ==================== DESIGN ASSET STYLES (V4) ==================== */
+    .star-divider-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 34px auto;
+      padding: 0 24px;
+    }
+    .star-divider-img {
+      width: min(440px, 78vw);
+      height: auto;
+      opacity: 0.92;
+      filter: drop-shadow(0 0 12px rgba(248, 222, 181, 0.35));
+    }
+    .chapter-title-img {
+      width: min(760px, 92vw);
+      height: auto;
+      margin: 0 auto;
+      filter: drop-shadow(0 10px 28px rgba(5, 12, 55, 0.45));
+    }
+    .collage-designed-box {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(248, 222, 181, 0.55);
+      box-shadow: 0 24px 60px rgba(4, 10, 48, 0.48);
+      background: #070D33;
+      cursor: zoom-in;
+    }
+    .collage-designed-box img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+    .collage-designed-box:hover img { transform: scale(1.02); }
+
+    .concert-overlay-img {
+      position: relative;
+      z-index: 2;
+      width: min(620px, 90vw);
+      height: auto;
+      border-radius: 16px;
+      filter: drop-shadow(0 24px 54px rgba(4, 10, 48, 0.55));
+    }
+    .toggle-card-img-wrap {
+      margin-top: 22px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(5, 12, 52, 0.35);
+      transition: opacity 0.3s ease, transform 0.35s var(--ease-out-expo);
+    }
+    .toggle-card-img-wrap.fading { opacity: 0; transform: translateY(10px) scale(0.985); }
+    .toggle-card-img-wrap img { width: 100%; height: auto; display: block; }
+
+    /* ==================== THEME MODE: INDIGO-STARRY (DEFAULT COHESIVE) ==================== */
+    body.theme-indigo-starry {
+      background:
+        radial-gradient(ellipse 90% 45% at 15% 22%, rgba(65, 85, 206, 0.38), transparent 65%),
+        radial-gradient(ellipse 80% 45% at 85% 55%, rgba(248, 222, 181, 0.08), transparent 60%),
+        radial-gradient(ellipse 90% 50% at 20% 85%, rgba(65, 85, 206, 0.32), transparent 65%),
+        linear-gradient(180deg, #0B1868 0%, #132694 28%, #1A31A8 56%, #11228C 82%, #0A155E 100%);
+      color: #EFF3FF;
+    }
+    body.theme-indigo-starry .wave-divider { display: none; }
+    body.theme-indigo-starry .hero-zone {
+      background: transparent;
+      padding-bottom: 48px;
+    }
+    body.theme-indigo-starry .hero-bottom-fade {
+      background: linear-gradient(180deg, rgba(11,24,104,0) 0%, rgba(15,33,141,0.88) 78%, #102288 100%);
+    }
+    body.theme-indigo-starry .site-header.scrolled {
+      background: rgba(11, 24, 104, 0.88);
+      border-bottom-color: rgba(248, 222, 181, 0.22);
+      box-shadow: 0 10px 34px rgba(4, 10, 48, 0.45);
+    }
+    body.theme-indigo-starry .site-header.scrolled .brand-logo { color: var(--accent); }
+    body.theme-indigo-starry .site-header.scrolled .header-cat { color: #DCE6FF; }
+    body.theme-indigo-starry .site-header.scrolled .header-title { color: rgba(239, 243, 255, 0.85); }
+    body.theme-indigo-starry .site-header.scrolled .brand-sep { background: rgba(248, 222, 181, 0.28); }
+    body.theme-indigo-starry .site-header.scrolled .share-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent);
+      border-color: rgba(248, 222, 181, 0.32);
+    }
+    body.theme-indigo-starry .chapter-rail {
+      background: rgba(11, 24, 104, 0.65);
+      border-color: rgba(248, 222, 181, 0.28);
+    }
+    body.theme-indigo-starry .rail-dot { background: rgba(248, 222, 181, 0.35); }
+    body.theme-indigo-starry .rail-dot.active { background: var(--accent); box-shadow: 0 0 0 4px rgba(248, 222, 181, 0.22); }
+
+    body.theme-indigo-starry a.journal-link {
+      color: #7DD3FC;
+      background-image: linear-gradient(#7DD3FC, #7DD3FC);
+    }
+    body.theme-indigo-starry a.journal-link:hover { color: var(--accent); background-image: linear-gradient(var(--accent), var(--accent)); }
+    body.theme-indigo-starry figcaption { color: #C7D4F7; }
+
+    body.theme-indigo-starry .sapo {
+      background: rgba(12, 26, 108, 0.52);
+      border: 1px solid rgba(248, 222, 181, 0.32);
+      border-left: 4px solid var(--accent);
+      color: var(--accent);
+      box-shadow: 0 18px 44px rgba(5, 11, 52, 0.35);
+    }
+    body.theme-indigo-starry .dropcap::first-letter { color: var(--accent); }
+
+    body.theme-indigo-starry .chapter-band {
+      background: transparent;
+      margin: 46px 0 30px;
+    }
+    body.theme-indigo-starry .chapter-band-body { padding: 18px 20px; }
+    body.theme-indigo-starry .section-banner-inner {
+      background: transparent;
+      border: none;
+      backdrop-filter: none;
+      padding: 12px 10px;
+    }
+
+    body.theme-indigo-starry .glass-card,
+    body.theme-indigo-starry .audio-quote-card,
+    body.theme-indigo-starry .tl-card,
+    body.theme-indigo-starry .carousel-wrap,
+    body.theme-indigo-starry .credits-box,
+    body.theme-indigo-starry .comments-section {
+      background: rgba(16, 33, 128, 0.58);
+      border: 1px solid rgba(248, 222, 181, 0.28);
+      color: #EFF3FF;
+      box-shadow: 0 22px 54px rgba(5, 11, 52, 0.36);
+    }
+    body.theme-indigo-starry .hotspot-title,
+    body.theme-indigo-starry .aq-quote,
+    body.theme-indigo-starry .toggle-head h3,
+    body.theme-indigo-starry .cm-header h3,
+    body.theme-indigo-starry .credit-names { color: var(--accent); }
+
+    body.theme-indigo-starry .hotspot-hint,
+    body.theme-indigo-starry .aq-tag,
+    body.theme-indigo-starry .credits-title {
+      color: var(--accent);
+      background: rgba(248, 222, 181, 0.14);
+    }
+    body.theme-indigo-starry .credits-title { background: transparent; }
+    body.theme-indigo-starry .hotspot-stage {
+      background: #FFFFFF;
+      border: 2px solid rgba(248, 222, 181, 0.55);
+    }
+    body.theme-indigo-starry .hs-panel {
+      background: rgba(10, 22, 92, 0.72);
+      border: 1px solid rgba(248, 222, 181, 0.25);
+      border-left: 4px solid var(--accent);
+    }
+    body.theme-indigo-starry .hs-panel h4 { color: var(--accent); }
+    body.theme-indigo-starry .hs-panel p { color: #E2EAFF; }
+
+    body.theme-indigo-starry .collage-section {
+      background: transparent;
+      margin: 34px 0;
+    }
+    body.theme-indigo-starry .collage-inner { padding: 12px 22px 20px; }
+
+    body.theme-indigo-starry .ba-captions,
+    body.theme-indigo-starry .aq-author,
+    body.theme-indigo-starry .aq-source,
+    body.theme-indigo-starry .toggle-head p,
+    body.theme-indigo-starry .credit-role,
+    body.theme-indigo-starry .cm-rule,
+    body.theme-indigo-starry .cm-actions { color: #C9D6FA; }
+
+    body.theme-indigo-starry .wave-player {
+      background: rgba(9, 19, 84, 0.75);
+      border-color: rgba(248, 222, 181, 0.25);
+    }
+    body.theme-indigo-starry .wave-label,
+    body.theme-indigo-starry .wave-time { color: #C9D6FA; }
+    body.theme-indigo-starry .wave-bar { background: rgba(248, 222, 181, 0.28); }
+    body.theme-indigo-starry .wave-bar.active { background: var(--accent); }
+
+    body.theme-indigo-starry .toggle-switch {
+      background: var(--accent);
+      border: 1px solid rgba(248, 222, 181, 0.6);
+    }
+    body.theme-indigo-starry .toggle-btn { color: var(--primary); }
+    body.theme-indigo-starry .toggle-btn.active { color: var(--accent); }
+
+    body.theme-indigo-starry .timeline-track { background: rgba(248, 222, 181, 0.22); }
+    body.theme-indigo-starry .tl-card figcaption { background: rgba(10, 20, 88, 0.78); color: #DCE5FF; }
+    body.theme-indigo-starry .car-btn {
+      background: rgba(15, 33, 141, 0.6);
+      color: var(--accent);
+      border-color: rgba(248, 222, 181, 0.35);
+    }
+    body.theme-indigo-starry .car-dot { background: rgba(248, 222, 181, 0.3); }
+    body.theme-indigo-starry .car-dot.active { background: var(--accent); }
+
+    body.theme-indigo-starry .cm-form {
+      background: rgba(9, 19, 84, 0.65);
+      border-color: rgba(248, 222, 181, 0.25);
+      border-left-color: var(--accent);
+    }
+    body.theme-indigo-starry .cm-form input,
+    body.theme-indigo-starry .cm-form textarea,
+    body.theme-indigo-starry .reply-box input,
+    body.theme-indigo-starry .reply-box textarea {
+      background: rgba(255, 255, 255, 0.94);
+      color: #161E36;
+    }
+    body.theme-indigo-starry .cm-tabs { border-bottom-color: rgba(248, 222, 181, 0.22); }
+    body.theme-indigo-starry .cm-tab { color: #B9C8F5; }
+    body.theme-indigo-starry .cm-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    body.theme-indigo-starry .cm-author { color: #FFFFFF; }
+    body.theme-indigo-starry .cm-text { color: #E8EEFF; }
+    body.theme-indigo-starry .cm-item { border-bottom-color: rgba(248, 222, 181, 0.14); }
+    body.theme-indigo-starry .cm-replies { border-left-color: rgba(248, 222, 181, 0.25); }
+    body.theme-indigo-starry .cm-act-btn:hover { color: var(--accent); }
+
   </style>
 </head>
 <body>
@@ -1433,6 +1649,7 @@
         <div class="sapo reveal" id="p1"></div>
         <p class="article-p dropcap reveal" id="p2"></p>
       </article>
+      <div class="star-divider-wrap reveal"><img class="star-divider-img" src="./assets/divider-star.webp" alt="" loading="lazy" /></div>
 
       <!-- TÍT PHỤ 1 (Seamless Wave Band) -->
       <section class="chapter-band reveal-banner" id="sec-part1">
@@ -1544,6 +1761,7 @@
       <article class="text-col">
         <p class="article-p reveal" id="p8"></p>
       </article>
+      <div class="star-divider-wrap reveal"><img class="star-divider-img" src="./assets/divider-star.webp" alt="" loading="lazy" /></div>
 
       <!-- TÍT PHỤ 2 -->
       <section class="chapter-band reveal-banner" id="sec-part2">
@@ -1607,6 +1825,7 @@
       <article class="text-col">
         <p class="article-p reveal" id="p13"></p>
       </article>
+      <div class="star-divider-wrap reveal"><img class="star-divider-img" src="./assets/divider-star.webp" alt="" loading="lazy" /></div>
 
       <!-- TÍT PHỤ 3 -->
       <section class="chapter-band reveal-banner" id="sec-part3">
@@ -1674,6 +1893,7 @@
 
       <!-- Đoạn 17, 18, 19 + Credits + Comments -->
       <article class="text-col">
+        <div class="star-divider-wrap reveal"><img class="star-divider-img" src="./assets/divider-star.webp" alt="" loading="lazy" /></div>
         <p class="article-p reveal" id="p17"></p>
         <p class="article-p reveal" id="p18"></p>
         <p class="article-p reveal" id="p19"></p>
@@ -1830,13 +2050,15 @@
     }
 
     function applyTheme(theme) {
+      const styleMode = theme.bgStyle || "indigo-starry";
+      document.body.classList.toggle("theme-indigo-starry", styleMode === "indigo-starry");
       const r = document.documentElement.style;
       if (theme.bg) r.setProperty("--bg", theme.bg);
       if (theme.primary) r.setProperty("--primary", theme.primary);
       if (theme.secondary) r.setProperty("--secondary", theme.secondary);
       if (theme.lightBlue) r.setProperty("--light-blue", theme.lightBlue);
       if (theme.accent) r.setProperty("--accent", theme.accent);
-      if (theme.link) r.setProperty("--link", theme.link);
+      if (theme.link) r.setProperty("--link", styleMode === "indigo-starry" ? "#7DD3FC" : theme.link);
     }
 
     function parseYouTubeId(url) {
@@ -2043,6 +2265,25 @@
       btnDeep.textContent = tg.deepTabLabel || "Hiểu sâu";
 
       function paintMode(mode) {
+        if (tg.useDesignedCards && tg.skimCardImg && tg.deepCardImg) {
+          box.style.display = "block";
+          box.style.padding = "0";
+          box.style.background = "transparent";
+          box.style.border = "none";
+          const imgSrc = mode === "skim" ? tg.skimCardImg : tg.deepCardImg;
+          const cap = mode === "skim" ? (tg.skim.caption || "") : (tg.deep.caption || "");
+          box.innerHTML = `
+            <figure class="toggle-card-img-wrap">
+              <img src="${escapeHtml(imgSrc)}" alt="${mode === "skim" ? "Lướt qua" : "Hiểu sâu"}" loading="lazy" />
+            </figure>
+            ${cap ? `<figcaption style="text-align:center;">${escapeHtml(cap)}</figcaption>` : ""}
+          `;
+          return;
+        }
+        box.style.display = "";
+        box.style.padding = "";
+        box.style.background = "";
+        box.style.border = "";
         if (mode === "skim") {
           box.innerHTML = `
             <figure style="text-align:center;">
@@ -2127,21 +2368,44 @@
         const el = document.getElementById(id);
         if (el) el.innerHTML = p[id] || "";
       });
+      const da = d.designAssets || {};
+      [["sub1", da.sub1Img], ["sub2", da.sub2Img], ["sub3", da.sub3Img]].forEach(([id, imgUrl]) => {
+        const el = document.getElementById(id);
+        if (el && imgUrl) {
+          el.innerHTML = `<img class="chapter-title-img" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(p[id] || "")}" loading="lazy" />`;
+        }
+      });
 
       renderHotspot(d.modules.hotspot);
 
       const col = d.modules.collage;
-      document.getElementById("colSub").textContent = col.subtitle;
-      document.getElementById("colTitle").textContent = col.title;
-      document.getElementById("colLead").textContent = col.leadNote;
-      document.getElementById("collageGrid").innerHTML = (col.images || []).map((img, i) => `
-        <figure class="collage-item reveal reveal-delay-${(i % 3) + 1}">
-          <div class="collage-img-box" onclick="openLightbox('${escapeHtml(img.url)}')">
-            <img src="${escapeHtml(img.url)}" alt="${escapeHtml(img.caption)}" loading="lazy" />
-          </div>
-          <figcaption>${escapeHtml(img.caption)}</figcaption>
-        </figure>
-      `).join("");
+      const colHead = document.querySelector(".collage-head");
+      if (col.useDesignedImage && col.designedImage) {
+        if (colHead) colHead.style.display = "none";
+        document.getElementById("collageGrid").style.display = "block";
+        document.getElementById("collageGrid").innerHTML = `
+          <figure class="reveal">
+            <div class="collage-designed-box" onclick="openLightbox('${escapeHtml(col.designedImage)}')">
+              <img src="${escapeHtml(col.designedImage)}" alt="${escapeHtml(col.title || "Hát Then trong các nghi lễ")}" loading="lazy" />
+            </div>
+            <figcaption style="text-align:center;">${escapeHtml(col.designedCaption || "")}</figcaption>
+          </figure>
+        `;
+      } else {
+        if (colHead) colHead.style.display = "";
+        document.getElementById("collageGrid").style.display = "";
+        document.getElementById("colSub").textContent = col.subtitle;
+        document.getElementById("colTitle").textContent = col.title;
+        document.getElementById("colLead").textContent = col.leadNote;
+        document.getElementById("collageGrid").innerHTML = (col.images || []).map((img, i) => `
+          <figure class="collage-item reveal reveal-delay-${(i % 3) + 1}">
+            <div class="collage-img-box" onclick="openLightbox('${escapeHtml(img.url)}')">
+              <img src="${escapeHtml(img.url)}" alt="${escapeHtml(img.caption)}" loading="lazy" />
+            </div>
+            <figcaption>${escapeHtml(img.caption)}</figcaption>
+          </figure>
+        `).join("");
+      }
 
       const ba = d.modules.beforeAfter;
       document.getElementById("baBeforeImg").src = ba.beforeImg;
@@ -2155,7 +2419,18 @@
 
       const co = d.modules.concertOverlay;
       document.getElementById("concertOverlay").style.backgroundImage = `url('${co.image}')`;
-      document.getElementById("concertText").innerHTML = co.text;
+      const coCard = document.getElementById("concertText");
+      if (co.useOverlayImage && co.overlayImage) {
+        coCard.style.background = "transparent";
+        coCard.style.border = "none";
+        coCard.style.padding = "0";
+        coCard.style.boxShadow = "none";
+        coCard.style.backdropFilter = "none";
+        coCard.innerHTML = `<img class="concert-overlay-img" src="${escapeHtml(co.overlayImage)}" alt="${escapeHtml(co.caption || "")}" loading="lazy" />`;
+      } else {
+        coCard.style.cssText = "";
+        coCard.innerHTML = co.text;
+      }
       document.getElementById("concertCap").textContent = co.caption;
 
       renderAudioQuote("btcQuoteWrap", d.modules.btcQuote);
