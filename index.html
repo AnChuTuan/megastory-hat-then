@@ -4204,11 +4204,7 @@
       }
       if (d.modules && d.modules.toggleGap) {
         d.modules.toggleGap.titleImage = "./assets/toggle-title.webp";
-        if (d.modules.toggleGap.useDesignedCards === undefined) {
-          d.modules.toggleGap.useDesignedCards = true;
-          d.modules.toggleGap.skimCardImg = "./assets/toggle-skim-card.webp";
-          d.modules.toggleGap.deepCardImg = "./assets/toggle-deep-card.webp";
-        }
+        d.modules.toggleGap.useDesignedCards = false;
       }
       return d;
     }
