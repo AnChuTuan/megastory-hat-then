@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trang Quản trị Báo chí (CMS) | Mega Story Hát Then</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
   <style>
@@ -19,8 +21,19 @@
       --text: #111827;
       --muted: #6B7280;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
 
     /* Login Screen */
     .login-wrap {
@@ -31,16 +44,28 @@
       background: linear-gradient(155deg, #0F218D 0%, #2337A8 52%, #4155CE 100%);
       padding: 20px;
     }
+
     .login-card {
       background: #fff;
       width: 100%;
       max-width: 400px;
       border-radius: 16px;
       padding: 36px 30px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
     }
-    .login-card h1 { font-size: 22px; color: var(--primary); margin-bottom: 6px; }
-    .login-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 22px; }
+
+    .login-card h1 {
+      font-size: 22px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
     .input {
       width: 100%;
       border: 1px solid #D1D5DB;
@@ -50,8 +75,18 @@
       font-size: 14px;
       background: #fff;
     }
-    .input:focus { outline: 2px solid var(--primary); border-color: transparent; }
-    textarea.input { min-height: 92px; resize: vertical; line-height: 1.6; }
+
+    .input:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    textarea.input {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -67,18 +102,55 @@
       transition: all 0.15s;
       text-decoration: none;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { opacity: 0.92; }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { opacity: 0.92; }
-    .btn-outline { background: #fff; border-color: #D1D5DB; color: #374151; }
-    .btn-outline:hover { background: #F9FAFB; }
-    .btn-sm { padding: 6px 11px; font-size: 12.5px; }
-    .btn-danger { background: #FEE2E2; color: #991B1B; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      opacity: 0.92;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border-color: #D1D5DB;
+      color: #374151;
+    }
+
+    .btn-outline:hover {
+      background: #F9FAFB;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+    }
+
+    .btn-danger {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
 
     /* App Layout */
-    .cms-layout { display: none; min-height: 100vh; }
-    .cms-layout.active { display: flex; }
+    .cms-layout {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .cms-layout.active {
+      display: flex;
+    }
+
     .sidebar {
       width: 250px;
       background: var(--primary);
@@ -91,15 +163,29 @@
       top: 0;
       height: 100vh;
     }
-    .sb-brand { padding: 6px 10px 18px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 14px; }
-    .sb-brand strong { font-size: 16px; display: block; }
-    .sb-brand span { font-size: 12px; opacity: 0.75; }
+
+    .sb-brand {
+      padding: 6px 10px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 14px;
+    }
+
+    .sb-brand strong {
+      font-size: 16px;
+      display: block;
+    }
+
+    .sb-brand span {
+      font-size: 12px;
+      opacity: 0.75;
+    }
+
     .nav-item {
       width: 100%;
       text-align: left;
       background: transparent;
       border: none;
-      color: rgba(255,255,255,0.82);
+      color: rgba(255, 255, 255, 0.82);
       padding: 11px 12px;
       border-radius: 8px;
       font-family: inherit;
@@ -111,11 +197,33 @@
       align-items: center;
       gap: 10px;
     }
-    .nav-item:hover { background: rgba(255,255,255,0.1); color: #fff; }
-    .nav-item.active { background: var(--accent); color: #fff; }
-    .sb-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 8px; }
 
-    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .sb-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
     .topbar {
       background: #fff;
       border-bottom: 1px solid var(--border);
@@ -129,6 +237,7 @@
       top: 0;
       z-index: 100;
     }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -138,13 +247,44 @@
       font-size: 12px;
       font-weight: 700;
     }
-    .pill-green { background: #DCFCE7; color: #166534; }
-    .pill-amber { background: #FEF3C7; color: #92400E; }
 
-    .content-pad { padding: 24px; max-width: 1120px; width: 100%; margin: 0 auto; }
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; animation: cmsFadeIn 0.35s cubic-bezier(0.22,1,0.36,1); }
-    @keyframes cmsFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .pill-green {
+      background: #DCFCE7;
+      color: #166534;
+    }
+
+    .pill-amber {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .content-pad {
+      padding: 24px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+      animation: cmsFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cmsFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
     .card {
       background: var(--card);
@@ -153,18 +293,67 @@
       padding: 20px;
       margin-bottom: 20px;
     }
-    .card h2 { font-size: 17px; color: var(--primary); margin-bottom: 6px; }
-    .card-desc { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12.5px; font-weight: 700; color: #374151; margin-bottom: 5px; }
+    .card h2 {
+      font-size: 17px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
 
-    .stat-box { background: #F9FAFB; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-    .stat-label { font-size: 12px; color: var(--muted); }
-    .stat-val { font-size: 22px; font-weight: 800; color: var(--primary); margin-top: 4px; }
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .stat-box {
+      background: #F9FAFB;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
 
     /* Editor Toolbar */
     .ed-toolbar {
@@ -174,6 +363,7 @@
       gap: 6px;
       margin-bottom: 6px;
     }
+
     .ed-btn {
       background: #F3F4F6;
       border: 1px solid #D1D5DB;
@@ -183,13 +373,39 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .ed-btn:hover { background: #E5E7EB; }
-    .ed-btn.link-btn { color: #0066CC; border-color: #93C5FD; background: #EFF6FF; }
-    .word-count { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+
+    .ed-btn:hover {
+      background: #E5E7EB;
+    }
+
+    .ed-btn.link-btn {
+      color: #0066CC;
+      border-color: #93C5FD;
+      background: #EFF6FF;
+    }
+
+    .word-count {
+      margin-left: auto;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
 
     /* Upload Row */
-    .upload-row { display: flex; gap: 8px; align-items: center; }
-    .thumb-prev { width: 110px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #F3F4F6; flex-shrink: 0; }
+    .upload-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .thumb-prev {
+      width: 110px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #F3F4F6;
+      flex-shrink: 0;
+    }
 
     /* Repeater Item */
     .rep-card {
@@ -199,12 +415,37 @@
       padding: 14px;
       margin-bottom: 12px;
     }
-    .rep-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; color: var(--primary); }
+
+    .rep-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: var(--primary);
+    }
 
     /* Table */
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: #F9FAFB; color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #F9FAFB;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
 
     .toast {
       position: fixed;
@@ -221,15 +462,32 @@
       pointer-events: none;
       transition: all 0.25s;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     @media (max-width: 900px) {
-      .cms-layout.active { flex-direction: column; }
-      .sidebar { width: 100%; height: auto; position: static; }
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .cms-layout.active {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
+
 <body>
   <!-- LOGIN -->
   <div class="login-wrap" id="loginWrap">
@@ -238,13 +496,15 @@
       <p>Đăng nhập để biên tập nội dung, ảnh báo chí, module tương tác và kiểm duyệt bình luận.</p>
       <div class="field">
         <label>Tên biên tập viên (ghi vào lịch sử sửa)</label>
-        <input type="text" class="input" id="editorName" placeholder="Ví dụ: Chu Tuấn An" value="Ban Biên Tập" required />
+        <input type="text" class="input" id="editorName" placeholder="Ví dụ: Chu Tuấn An" value="Ban Biên Tập"
+          required />
       </div>
       <div class="field">
         <label>Mật khẩu quản trị</label>
         <input type="password" class="input" id="loginPass" placeholder="Nhập mật khẩu..." required />
       </div>
-      <div id="loginErr" style="color:#DC2626;font-size:12.5px;margin-bottom:10px;display:none;">Mật khẩu không chính xác!</div>
+      <div id="loginErr" style="color:#DC2626;font-size:12.5px;margin-bottom:10px;display:none;">Mật khẩu không chính
+        xác!</div>
       <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">Đăng nhập Hệ thống</button>
       <div style="text-align:center;margin-top:14px;">
         <a href="./index.html" style="font-size:13px;color:var(--muted);">← Quay lại trang đọc báo</a>
@@ -265,7 +525,9 @@
       <button class="nav-item" data-tab="modules">🎛️ Media & 9 Module Tương tác</button>
       <button class="nav-item" data-tab="comments">💬 Kiểm duyệt Bình luận</button>
       <div class="sb-footer">
-        <a href="./index.html" target="_blank" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.25);">Mở trang đọc báo ↗</a>
+        <a href="./index.html" target="_blank" class="btn btn-outline btn-sm"
+          style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.25);">Mở trang đọc báo
+          ↗</a>
         <button class="btn btn-danger btn-sm" id="logoutBtn">Đăng xuất</button>
       </div>
     </aside>
@@ -287,12 +549,25 @@
         <section class="tab-pane active" id="tab-overview">
           <div class="card">
             <h2>Trạng thái ấn phẩm</h2>
-            <p class="card-desc">Kiểm soát trạng thái hiển thị công khai của bài viết trước khi nộp bài hoặc gửi link cho độc giả.</p>
+            <p class="card-desc">Kiểm soát trạng thái hiển thị công khai của bài viết trước khi nộp bài hoặc gửi link
+              cho độc giả.</p>
             <div class="grid-4" style="margin-bottom:18px;">
-              <div class="stat-box"><div class="stat-label">Trạng thái bài</div><div class="stat-val" id="statStatus">Published</div></div>
-              <div class="stat-box"><div class="stat-label">Tổng số từ (19 đoạn)</div><div class="stat-val" id="statWords">0</div></div>
-              <div class="stat-box"><div class="stat-label">Bình luận độc giả</div><div class="stat-val" id="statComments">0</div></div>
-              <div class="stat-box"><div class="stat-label">Lưu trữ Cloud</div><div class="stat-val" id="statCloud" style="font-size:15px;">Demo Local</div></div>
+              <div class="stat-box">
+                <div class="stat-label">Trạng thái bài</div>
+                <div class="stat-val" id="statStatus">Published</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Tổng số từ (19 đoạn)</div>
+                <div class="stat-val" id="statWords">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Bình luận độc giả</div>
+                <div class="stat-val" id="statComments">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Lưu trữ Cloud</div>
+                <div class="stat-val" id="statCloud" style="font-size:15px;">Demo Local</div>
+              </div>
             </div>
             <div class="grid-2">
               <div class="field">
@@ -304,17 +579,20 @@
               </div>
               <div class="field">
                 <label>Ghi chú cho lần lưu này (hiển thị trong Edit Logs)</label>
-                <input type="text" class="input" id="saveNote" placeholder="Ví dụ: Cập nhật ảnh chụp sự kiện và sửa đoạn 19" />
+                <input type="text" class="input" id="saveNote"
+                  placeholder="Ví dụ: Cập nhật ảnh chụp sự kiện và sửa đoạn 19" />
               </div>
             </div>
           </div>
 
           <div class="card">
             <h2>Sao lưu & Khôi phục dữ liệu (JSON)</h2>
-            <p class="card-desc">Tải toàn bộ nội dung bài viết thành file JSON về máy để dự phòng trước khi chỉnh sửa lớn.</p>
+            <p class="card-desc">Tải toàn bộ nội dung bài viết thành file JSON về máy để dự phòng trước khi chỉnh sửa
+              lớn.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <button class="btn btn-outline btn-sm" id="btnExportJson">⬇️ Xuất file sao lưu (.json)</button>
-              <label class="btn btn-outline btn-sm" style="cursor:pointer;">⬆️ Nhập file sao lưu (.json)<input type="file" id="importJsonInput" accept=".json" style="display:none;" /></label>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">⬆️ Nhập file sao lưu (.json)<input
+                  type="file" id="importJsonInput" accept=".json" style="display:none;" /></label>
               <button class="btn btn-danger btn-sm" id="btnResetDefault">↺ Khôi phục dữ liệu mẫu gốc</button>
             </div>
           </div>
@@ -323,8 +601,18 @@
             <h2>Lịch sử chỉnh sửa (Edit Logs)</h2>
             <p class="card-desc">Tự động ghi nhận thời điểm và biên tập viên đã lưu cập nhật.</p>
             <table>
-              <thead><tr><th>Thời gian</th><th>Biên tập viên</th><th>Thao tác / Ghi chú</th></tr></thead>
-              <tbody id="logsTableBody"><tr><td colspan="3" style="color:#888;">Chưa có lịch sử chỉnh sửa.</td></tr></tbody>
+              <thead>
+                <tr>
+                  <th>Thời gian</th>
+                  <th>Biên tập viên</th>
+                  <th>Thao tác / Ghi chú</th>
+                </tr>
+              </thead>
+              <tbody id="logsTableBody">
+                <tr>
+                  <td colspan="3" style="color:#888;">Chưa có lịch sử chỉnh sửa.</td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </section>
@@ -333,17 +621,20 @@
         <section class="tab-pane" id="tab-general">
           <div class="card">
             <h2>Thông tin tiêu đề, SEO & Banner PC / Mobile</h2>
-            <p class="card-desc">Upload trực tiếp 2 bộ ảnh thiết kế từ thư mục <strong>size máy tính</strong> và <strong>size điện thoại</strong> (hệ thống tự nén WebP tối ưu tốc độ ở Việt Nam).</p>
+            <p class="card-desc">Upload trực tiếp 2 bộ ảnh thiết kế từ thư mục <strong>size máy tính</strong> và
+              <strong>size điện thoại</strong> (hệ thống tự nén WebP tối ưu tốc độ ở Việt Nam).</p>
             <div class="grid-2">
               <div class="field"><label>Tên chuyên mục (Brand)</label><input class="input" id="gBrand" /></div>
               <div class="field"><label>Chủ đề phụ (Category)</label><input class="input" id="gCategory" /></div>
             </div>
             <div class="field"><label>Tiêu đề chính (H1)</label><input class="input" id="gTitle" /></div>
             <div class="grid-2">
-              <div class="field"><label>Tiêu đề ngắn (Thanh Sticky Header)</label><input class="input" id="gShortTitle" /></div>
+              <div class="field"><label>Tiêu đề ngắn (Thanh Sticky Header)</label><input class="input"
+                  id="gShortTitle" /></div>
               <div class="field"><label>Thời gian xuất bản hiển thị</label><input class="input" id="gDate" /></div>
             </div>
-            <div class="field"><label>Mô tả SEO (Meta Description)</label><textarea class="input" id="gSeoDesc" style="min-height:68px;"></textarea></div>
+            <div class="field"><label>Mô tả SEO (Meta Description)</label><textarea class="input" id="gSeoDesc"
+                style="min-height:68px;"></textarea></div>
 
             <div class="grid-2">
               <div class="field">
@@ -352,7 +643,9 @@
                   <img class="thumb-prev" id="prevPcBanner" src="" />
                   <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
                     <input class="input" id="gPcBanner" placeholder="Dán link ảnh hoặc bấm Tải lên..." />
-                    <label class="btn btn-outline btn-sm" style="width:fit-content;">📤 Tải ảnh PC (nén WebP)<input type="file" accept="image/*" onchange="handleUpload(this, 'gPcBanner', 'prevPcBanner')" style="display:none;" /></label>
+                    <label class="btn btn-outline btn-sm" style="width:fit-content;">📤 Tải ảnh PC (nén WebP)<input
+                        type="file" accept="image/*" onchange="handleUpload(this, 'gPcBanner', 'prevPcBanner')"
+                        style="display:none;" /></label>
                   </div>
                 </div>
               </div>
@@ -362,7 +655,9 @@
                   <img class="thumb-prev" id="prevMobBanner" src="" />
                   <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
                     <input class="input" id="gMobBanner" placeholder="Dán link ảnh hoặc bấm Tải lên..." />
-                    <label class="btn btn-outline btn-sm" style="width:fit-content;">📤 Tải ảnh Mobile (nén WebP)<input type="file" accept="image/*" onchange="handleUpload(this, 'gMobBanner', 'prevMobBanner')" style="display:none;" /></label>
+                    <label class="btn btn-outline btn-sm" style="width:fit-content;">📤 Tải ảnh Mobile (nén WebP)<input
+                        type="file" accept="image/*" onchange="handleUpload(this, 'gMobBanner', 'prevMobBanner')"
+                        style="display:none;" /></label>
                   </div>
                 </div>
               </div>
@@ -370,14 +665,16 @@
 
             <div class="field" style="display:flex;align-items:center;gap:8px;">
               <input type="checkbox" id="gUseBannerOnly" />
-              <label for="gUseBannerOnly" style="margin:0;font-weight:500;">Ẩn lớp chữ tiêu đề đè lên Banner (bật ô này nếu ảnh thiết kế sẵn đã có sẵn chữ tiêu đề)</label>
+              <label for="gUseBannerOnly" style="margin:0;font-weight:500;">Ẩn lớp chữ tiêu đề đè lên Banner (bật ô này
+                nếu ảnh thiết kế sẵn đã có sẵn chữ tiêu đề)</label>
             </div>
           </div>
 
           <div class="card">
             <h2>Video mở đầu (Nhạc Then / Hát Then)</h2>
             <div class="grid-2">
-              <div class="field"><label>Link Video (YouTube hoặc link .mp4)</label><input class="input" id="gVideoUrl" placeholder="https://www.youtube.com/watch?v=... hoặc link .mp4" /></div>
+              <div class="field"><label>Link Video (YouTube hoặc link .mp4)</label><input class="input" id="gVideoUrl"
+                  placeholder="https://www.youtube.com/watch?v=... hoặc link .mp4" /></div>
               <div class="field"><label>Ảnh bìa Video (Poster)</label><input class="input" id="gVideoPoster" /></div>
             </div>
             <div class="field"><label>Chú thích Video</label><input class="input" id="gVideoCap" /></div>
@@ -388,19 +685,26 @@
             <div class="field">
               <label>Kiểu nền tổng thể của trang đọc báo</label>
               <select class="input" id="cBgStyle">
-                <option value="indigo-starry">Chàm lam đêm sao xuyên suốt (Mặc định — Hòa quyện bộ Asset vàng kem)</option>
+                <option value="indigo-starry">Chàm lam đêm sao xuyên suốt (Mặc định — Hòa quyện bộ Asset vàng kem)
+                </option>
                 <option value="white-indigo">Nền trắng đan xen xanh lam (Kiểu tạp chí sáng bản cũ)</option>
               </select>
             </div>
             <div class="grid-4">
-              <div class="field"><label>Nền trang đọc</label><input type="color" class="input" id="cBg" style="height:40px;padding:4px;" /></div>
-              <div class="field"><label>Chàm lam đậm (Chủ đạo)</label><input type="color" class="input" id="cPrimary" style="height:40px;padding:4px;" /></div>
-              <div class="field"><label>Lam Cobalt (Chuyển sắc)</label><input type="color" class="input" id="cBrown" style="height:40px;padding:4px;" /></div>
-              <div class="field"><label>Vàng kem (Chữ nổi bật)</label><input type="color" class="input" id="cAccent" style="height:40px;padding:4px;" /></div>
+              <div class="field"><label>Nền trang đọc</label><input type="color" class="input" id="cBg"
+                  style="height:40px;padding:4px;" /></div>
+              <div class="field"><label>Chàm lam đậm (Chủ đạo)</label><input type="color" class="input" id="cPrimary"
+                  style="height:40px;padding:4px;" /></div>
+              <div class="field"><label>Lam Cobalt (Chuyển sắc)</label><input type="color" class="input" id="cBrown"
+                  style="height:40px;padding:4px;" /></div>
+              <div class="field"><label>Vàng kem (Chữ nổi bật)</label><input type="color" class="input" id="cAccent"
+                  style="height:40px;padding:4px;" /></div>
             </div>
             <div class="grid-2">
-              <div class="field"><label>Màu Hyperlink thuật ngữ</label><input type="color" class="input" id="cLink" style="height:40px;padding:4px;" /></div>
-              <div class="field"><label>Mật khẩu đăng nhập Admin</label><input type="text" class="input" id="gAdminPass" /></div>
+              <div class="field"><label>Màu Hyperlink thuật ngữ</label><input type="color" class="input" id="cLink"
+                  style="height:40px;padding:4px;" /></div>
+              <div class="field"><label>Mật khẩu đăng nhập Admin</label><input type="text" class="input"
+                  id="gAdminPass" /></div>
             </div>
           </div>
 
@@ -415,7 +719,8 @@
         <section class="tab-pane" id="tab-article">
           <div class="card">
             <h2>Biên tập nội dung bài viết (19 đoạn & 3 Tít phụ)</h2>
-            <p class="card-desc">Bôi đen bất kỳ thuật ngữ nào trong ô văn bản rồi bấm nút <strong>🔗 Gắn Hyperlink xanh</strong> để tự động tạo liên kết màu xanh chuẩn báo chí.</p>
+            <p class="card-desc">Bôi đen bất kỳ thuật ngữ nào trong ô văn bản rồi bấm nút <strong>🔗 Gắn Hyperlink
+                xanh</strong> để tự động tạo liên kết màu xanh chuẩn báo chí.</p>
             <div id="paragraphsContainer"></div>
           </div>
         </section>
@@ -434,7 +739,8 @@
               <div class="upload-row">
                 <img class="thumb-prev" id="prevHsImg" src="" />
                 <input class="input" id="mHsImg" />
-                <label class="btn btn-outline btn-sm">📤 Tải ảnh<input type="file" accept="image/*" onchange="handleUpload(this,'mHsImg','prevHsImg')" style="display:none;" /></label>
+                <label class="btn btn-outline btn-sm">📤 Tải ảnh<input type="file" accept="image/*"
+                    onchange="handleUpload(this,'mHsImg','prevHsImg')" style="display:none;" /></label>
               </div>
             </div>
             <div class="field"><label>Chú thích ảnh (bắt buộc)</label><input class="input" id="mHsCap" /></div>
@@ -449,6 +755,12 @@
               <div class="field"><label>Tiêu đề lớn khối Collage</label><input class="input" id="mColTitle" /></div>
               <div class="field"><label>Nhãn phụ phía trên</label><input class="input" id="mColSub" /></div>
             </div>
+            <div class="field"><label>Ảnh tiêu đề Collage (nền trong suốt — để trống nếu muốn hiện chữ ở trên)</label>
+              <div class="upload-row"><input class="input" id="mColTitleImg"
+                  placeholder="./assets/collage-title.webp" /><label class="btn btn-outline btn-sm">📤 Tải ảnh<input
+                    type="file" accept="image/*" onchange="handleUpload(this,'mColTitleImg')"
+                    style="display:none;" /></label></div>
+            </div>
             <div class="field"><label>Đoạn dẫn ngắn</label><input class="input" id="mColLead" /></div>
             <div id="collageEditor"></div>
             <button class="btn btn-outline btn-sm" id="addColImgBtn">+ Thêm ảnh vào Collage</button>
@@ -461,13 +773,21 @@
               <div class="rep-card">
                 <div class="rep-head">Ảnh bên trái (Trước / Xưa)</div>
                 <div class="field"><label>Nhãn hiển thị</label><input class="input" id="mBaBeforeLbl" /></div>
-                <div class="field"><label>Link ảnh</label><div class="upload-row"><input class="input" id="mBaBeforeImg" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'mBaBeforeImg')" style="display:none;" /></label></div></div>
+                <div class="field"><label>Link ảnh</label>
+                  <div class="upload-row"><input class="input" id="mBaBeforeImg" /><label
+                      class="btn btn-outline btn-sm">📤<input type="file" accept="image/*"
+                        onchange="handleUpload(this,'mBaBeforeImg')" style="display:none;" /></label></div>
+                </div>
                 <div class="field"><label>Chú thích ảnh trái</label><input class="input" id="mBaBeforeCap" /></div>
               </div>
               <div class="rep-card">
                 <div class="rep-head">Ảnh bên phải (Sau / Nay)</div>
                 <div class="field"><label>Nhãn hiển thị</label><input class="input" id="mBaAfterLbl" /></div>
-                <div class="field"><label>Link ảnh</label><div class="upload-row"><input class="input" id="mBaAfterImg" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'mBaAfterImg')" style="display:none;" /></label></div></div>
+                <div class="field"><label>Link ảnh</label>
+                  <div class="upload-row"><input class="input" id="mBaAfterImg" /><label
+                      class="btn btn-outline btn-sm">📤<input type="file" accept="image/*"
+                        onchange="handleUpload(this,'mBaAfterImg')" style="display:none;" /></label></div>
+                </div>
                 <div class="field"><label>Chú thích ảnh phải</label><input class="input" id="mBaAfterCap" /></div>
               </div>
             </div>
@@ -476,15 +796,30 @@
           <!-- 4. Audio Quotes (Artisan, BTC, Event) -->
           <div class="card">
             <h2>4. Các khối Trích dẫn kèm Âm thanh phỏng vấn (Đoạn 7, Đoạn 11, Đoạn 16)</h2>
-            <p class="card-desc">Hỗ trợ tải trực tiếp file ghi âm (.mp3, .m4a, .wav) lên Supabase Storage hoặc dán đường dẫn âm thanh.</p>
+            <p class="card-desc">Hỗ trợ tải trực tiếp file ghi âm (.mp3, .m4a, .wav) lên Supabase Storage hoặc dán đường
+              dẫn âm thanh.</p>
             <div id="audioQuotesEditor"></div>
           </div>
 
           <!-- 5. Concert Overlay -->
           <div class="card">
             <h2>5. Ảnh nền Concert phủ hộp chữ (Đoạn 10)</h2>
-            <div class="field"><label>Ảnh nền tràn viền</label><div class="upload-row"><input class="input" id="mCoImg" /><label class="btn btn-outline btn-sm">📤 Tải ảnh<input type="file" accept="image/*" onchange="handleUpload(this,'mCoImg')" style="display:none;" /></label></div></div>
-            <div class="field"><label>Nội dung chữ trên hộp nâu</label><textarea class="input" id="mCoText"></textarea></div>
+            <div class="field"><label>Ảnh nền tràn viền</label>
+              <div class="upload-row"><input class="input" id="mCoImg" /><label class="btn btn-outline btn-sm">📤 Tải
+                  ảnh<input type="file" accept="image/*" onchange="handleUpload(this,'mCoImg')"
+                    style="display:none;" /></label></div>
+            </div>
+            <div class="field"><label>Ảnh hộp chữ góc dưới bên trái (PNG/WebP)</label>
+              <div class="upload-row"><input class="input" id="mCoOverlayImg"
+                  placeholder="./assets/concert-text-box.webp" /><label class="btn btn-outline btn-sm">📤 Tải ảnh<input
+                    type="file" accept="image/*" onchange="handleUpload(this,'mCoOverlayImg')"
+                    style="display:none;" /></label></div>
+            </div>
+            <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input
+                  type="checkbox" id="mCoUseImg" style="width:auto;" /> Dùng ảnh hộp chữ ở trên (bỏ tích nếu muốn hiện
+                chữ HTML bên dưới)</label></div>
+            <div class="field"><label>Nội dung chữ (dùng khi bỏ tích ảnh hộp chữ)</label><textarea class="input"
+                id="mCoText"></textarea></div>
             <div class="field"><label>Chú thích ảnh góc phải</label><input class="input" id="mCoCap" /></div>
           </div>
 
@@ -492,22 +827,39 @@
           <div class="card">
             <h2>6. Module So sánh “Lướt qua” vs “Hiểu sâu” (Đoạn 12)</h2>
             <div class="grid-2">
-              <div class="field"><label>Tiêu đề module</label><input class="input" id="mTgHead" /></div>
+              <div class="field"><label>Tiêu đề module (dự phòng khi bỏ ảnh chữ)</label><input class="input"
+                  id="mTgHead" /></div>
               <div class="field"><label>Phụ đề</label><input class="input" id="mTgSub" /></div>
+            </div>
+            <div class="field"><label>Ảnh tiêu đề trên nền xanh (HÁT THEN - ĐÀN TÍNH)</label>
+              <div class="upload-row"><input class="input" id="mTgTitleImg"
+                  placeholder="./assets/toggle-title.webp" /><label class="btn btn-outline btn-sm">📤 Tải ảnh<input
+                    type="file" accept="image/*" onchange="handleUpload(this,'mTgTitleImg')"
+                    style="display:none;" /></label></div>
             </div>
             <div class="grid-2">
               <div class="rep-card">
                 <div class="rep-head">Tab 1: Lướt qua</div>
                 <div class="field"><label>Tiêu đề</label><input class="input" id="mTgSkimTitle" /></div>
-                <div class="field"><label>Ảnh màn hình điện thoại</label><div class="upload-row"><input class="input" id="mTgSkimImg" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'mTgSkimImg')" style="display:none;" /></label></div></div>
+                <div class="field"><label>Ảnh màn hình điện thoại</label>
+                  <div class="upload-row"><input class="input" id="mTgSkimImg" /><label
+                      class="btn btn-outline btn-sm">📤<input type="file" accept="image/*"
+                        onchange="handleUpload(this,'mTgSkimImg')" style="display:none;" /></label></div>
+                </div>
                 <div class="field"><label>Chú thích ảnh</label><input class="input" id="mTgSkimCap" /></div>
-                <div class="field"><label>Đoạn mô tả 1</label><textarea class="input" id="mTgSkimP1" style="min-height:66px;"></textarea></div>
-                <div class="field"><label>Đoạn mô tả 2</label><textarea class="input" id="mTgSkimP2" style="min-height:66px;"></textarea></div>
+                <div class="field"><label>Đoạn mô tả 1</label><textarea class="input" id="mTgSkimP1"
+                    style="min-height:66px;"></textarea></div>
+                <div class="field"><label>Đoạn mô tả 2</label><textarea class="input" id="mTgSkimP2"
+                    style="min-height:66px;"></textarea></div>
               </div>
               <div class="rep-card">
                 <div class="rep-head">Tab 2: Hiểu sâu</div>
                 <div class="field"><label>Tiêu đề</label><input class="input" id="mTgDeepTitle" /></div>
-                <div class="field"><label>Ảnh trải nghiệm sâu</label><div class="upload-row"><input class="input" id="mTgDeepImg" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'mTgDeepImg')" style="display:none;" /></label></div></div>
+                <div class="field"><label>Ảnh trải nghiệm sâu</label>
+                  <div class="upload-row"><input class="input" id="mTgDeepImg" /><label
+                      class="btn btn-outline btn-sm">📤<input type="file" accept="image/*"
+                        onchange="handleUpload(this,'mTgDeepImg')" style="display:none;" /></label></div>
+                </div>
                 <div class="field"><label>Chú thích ảnh</label><input class="input" id="mTgDeepCap" /></div>
                 <div id="tgDeepPointsEditor"></div>
               </div>
@@ -517,7 +869,11 @@
           <!-- 7. Project Zoom -->
           <div class="card">
             <h2>7. Ảnh Đại diện Dự án hiệu ứng phóng to (Đoạn 14)</h2>
-            <div class="field"><label>Ảnh đại diện dự án</label><div class="upload-row"><input class="input" id="mZoomImg" /><label class="btn btn-outline btn-sm">📤 Tải ảnh<input type="file" accept="image/*" onchange="handleUpload(this,'mZoomImg')" style="display:none;" /></label></div></div>
+            <div class="field"><label>Ảnh đại diện dự án</label>
+              <div class="upload-row"><input class="input" id="mZoomImg" /><label class="btn btn-outline btn-sm">📤 Tải
+                  ảnh<input type="file" accept="image/*" onchange="handleUpload(this,'mZoomImg')"
+                    style="display:none;" /></label></div>
+            </div>
             <div class="field"><label>Chú thích ảnh</label><input class="input" id="mZoomCap" /></div>
           </div>
 
@@ -542,13 +898,20 @@
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
               <div>
                 <h2>Kiểm duyệt Ý kiến độc giả</h2>
-                <p class="card-desc" style="margin:0;">Ghim bình luận hay, ẩn/xóa bình luận spam, hoặc trả lời dưới danh nghĩa Ban Biên Tập.</p>
+                <p class="card-desc" style="margin:0;">Ghim bình luận hay, ẩn/xóa bình luận spam, hoặc trả lời dưới danh
+                  nghĩa Ban Biên Tập.</p>
               </div>
               <button class="btn btn-outline btn-sm" id="btnReloadCm">↻ Tải lại</button>
             </div>
             <table>
               <thead>
-                <tr><th>Độc giả</th><th>Nội dung</th><th>Lượt thích</th><th>Trạng thái</th><th>Hành động</th></tr>
+                <tr>
+                  <th>Độc giả</th>
+                  <th>Nội dung</th>
+                  <th>Lượt thích</th>
+                  <th>Trạng thái</th>
+                  <th>Hành động</th>
+                </tr>
               </thead>
               <tbody id="adminCmBody"></tbody>
             </table>
@@ -624,7 +987,7 @@
     async function loadInitialData() {
       const cached = localStorage.getItem(CACHE_KEY);
       if (cached) {
-        try { DATA = deepMerge(window.DEFAULT_DATA, JSON.parse(cached)); } catch (e) {}
+        try { DATA = deepMerge(window.DEFAULT_DATA, JSON.parse(cached)); } catch (e) { }
       }
       if (sb) {
         const { data, error } = await sb.from("site_config").select("status, data").eq("slug", CFG.SITE_SLUG).maybeSingle();
@@ -735,7 +1098,7 @@
           ext = "webp";
         }
         if (sb) {
-          const path = `${isAudio ? "audio" : "images"}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+          const path = `${isAudio ? "audio" : "images"}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
           const { error } = await sb.storage.from(CFG.STORAGE_BUCKET || "media").upload(path, uploadBlob, {
             cacheControl: "31536000",
             upsert: true,
@@ -887,6 +1250,7 @@
       // 2. Collage
       document.getElementById("mColTitle").value = m.collage.title || "";
       document.getElementById("mColSub").value = m.collage.subtitle || "";
+      document.getElementById("mColTitleImg").value = (m.collage.titleImage !== undefined) ? m.collage.titleImage : "./assets/collage-title.webp";
       document.getElementById("mColLead").value = m.collage.leadNote || "";
       renderCollageEditor();
 
@@ -926,6 +1290,8 @@
 
       // 5. Concert Overlay
       document.getElementById("mCoImg").value = m.concertOverlay.image || "";
+      document.getElementById("mCoOverlayImg").value = (m.concertOverlay.overlayImage !== undefined) ? m.concertOverlay.overlayImage : "./assets/concert-text-box.webp";
+      document.getElementById("mCoUseImg").checked = m.concertOverlay.useOverlayImage !== false;
       document.getElementById("mCoText").value = m.concertOverlay.text || "";
       document.getElementById("mCoCap").value = m.concertOverlay.caption || "";
 
@@ -933,6 +1299,7 @@
       const tg = m.toggleGap;
       document.getElementById("mTgHead").value = tg.heading || "";
       document.getElementById("mTgSub").value = tg.subheading || "";
+      document.getElementById("mTgTitleImg").value = (tg.titleImage !== undefined) ? tg.titleImage : "./assets/toggle-title.webp";
       document.getElementById("mTgSkimTitle").value = tg.skim.title || "";
       document.getElementById("mTgSkimImg").value = tg.skim.image || "";
       document.getElementById("mTgSkimCap").value = tg.skim.caption || "";
@@ -943,7 +1310,7 @@
       document.getElementById("mTgDeepCap").value = tg.deep.caption || "";
       document.getElementById("tgDeepPointsEditor").innerHTML = (tg.deep.points || []).map((pt, i) => `
         <div class="field">
-          <label>Ý phân tích ${i+1}</label>
+          <label>Ý phân tích ${i + 1}</label>
           <input class="input" id="tg_dp_t_${i}" value="${escapeAttr(pt.title)}" style="margin-bottom:5px;" />
           <input class="input" id="tg_dp_d_${i}" value="${escapeAttr(pt.desc)}" />
         </div>
@@ -992,7 +1359,7 @@
       const box = document.getElementById("collageEditor");
       box.innerHTML = (DATA.modules.collage.images || []).map((img, i) => `
         <div class="rep-card">
-          <div class="rep-head"><span>Ảnh Collage #${i+1}</span><button class="btn btn-danger btn-sm" onclick="syncCollage();DATA.modules.collage.images.splice(${i},1);renderCollageEditor();">Xóa</button></div>
+          <div class="rep-head"><span>Ảnh Collage #${i + 1}</span><button class="btn btn-danger btn-sm" onclick="syncCollage();DATA.modules.collage.images.splice(${i},1);renderCollageEditor();">Xóa</button></div>
           <div class="grid-2">
             <div class="field"><label>Ảnh</label><div class="upload-row"><input class="input" id="col_u_${i}" data-col-u="${i}" value="${escapeAttr(img.url)}" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'col_u_${i}')" style="display:none;" /></label></div></div>
             <div class="field"><label>Chú thích ảnh</label><input class="input" data-col-c="${i}" value="${escapeAttr(img.caption)}" /></div>
@@ -1010,9 +1377,9 @@
       const box = document.getElementById("timelineEditor");
       box.innerHTML = (DATA.modules.timeline || []).map((t, i) => `
         <div class="rep-card">
-          <div class="rep-head"><span>Mốc #${i+1}</span><button class="btn btn-danger btn-sm" onclick="syncTimeline();DATA.modules.timeline.splice(${i},1);renderTimelineEditor();">Xóa</button></div>
+          <div class="rep-head"><span>Mốc #${i + 1}</span><button class="btn btn-danger btn-sm" onclick="syncTimeline();DATA.modules.timeline.splice(${i},1);renderTimelineEditor();">Xóa</button></div>
           <div class="grid-3">
-            <div class="field"><label>Số thứ tự</label><input class="input" data-tl-s="${i}" value="${escapeAttr(t.step || String(i+1))}" /></div>
+            <div class="field"><label>Số thứ tự</label><input class="input" data-tl-s="${i}" value="${escapeAttr(t.step || String(i + 1))}" /></div>
             <div class="field"><label>Ảnh mốc</label><div class="upload-row"><input class="input" id="tl_u_${i}" data-tl-u="${i}" value="${escapeAttr(t.image)}" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'tl_u_${i}')" style="display:none;" /></label></div></div>
             <div class="field"><label>Chú thích</label><input class="input" data-tl-c="${i}" value="${escapeAttr(t.caption)}" /></div>
           </div>
@@ -1029,7 +1396,7 @@
       const box = document.getElementById("carouselEditor");
       box.innerHTML = (DATA.modules.carousel || []).map((c, i) => `
         <div class="rep-card">
-          <div class="rep-head"><span>Ảnh lướt #${i+1}</span><button class="btn btn-danger btn-sm" onclick="syncCarousel();DATA.modules.carousel.splice(${i},1);renderCarouselEditor();">Xóa</button></div>
+          <div class="rep-head"><span>Ảnh lướt #${i + 1}</span><button class="btn btn-danger btn-sm" onclick="syncCarousel();DATA.modules.carousel.splice(${i},1);renderCarouselEditor();">Xóa</button></div>
           <div class="grid-2">
             <div class="field"><label>Ảnh</label><div class="upload-row"><input class="input" id="car_u_${i}" data-car-u="${i}" value="${escapeAttr(c.url)}" /><label class="btn btn-outline btn-sm">📤<input type="file" accept="image/*" onchange="handleUpload(this,'car_u_${i}')" style="display:none;" /></label></div></div>
             <div class="field"><label>Chú thích ảnh</label><input class="input" data-car-c="${i}" value="${escapeAttr(c.caption)}" /></div>
@@ -1080,6 +1447,8 @@
 
       m.collage.title = document.getElementById("mColTitle").value.trim();
       m.collage.subtitle = document.getElementById("mColSub").value.trim();
+      m.collage.titleImage = document.getElementById("mColTitleImg").value.trim();
+      m.collage.useDesignedImage = false;
       m.collage.leadNote = document.getElementById("mColLead").value.trim();
       syncCollage();
 
@@ -1101,11 +1470,15 @@
       });
 
       m.concertOverlay.image = document.getElementById("mCoImg").value.trim();
+      m.concertOverlay.overlayImage = document.getElementById("mCoOverlayImg").value.trim();
+      m.concertOverlay.useOverlayImage = document.getElementById("mCoUseImg").checked;
       m.concertOverlay.text = document.getElementById("mCoText").value.trim();
       m.concertOverlay.caption = document.getElementById("mCoCap").value.trim();
 
       m.toggleGap.heading = document.getElementById("mTgHead").value.trim();
       m.toggleGap.subheading = document.getElementById("mTgSub").value.trim();
+      m.toggleGap.titleImage = document.getElementById("mTgTitleImg").value.trim();
+      m.toggleGap.useDesignedCards = false;
       m.toggleGap.skim.title = document.getElementById("mTgSkimTitle").value.trim();
       m.toggleGap.skim.image = document.getElementById("mTgSkimImg").value.trim();
       m.toggleGap.skim.caption = document.getElementById("mTgSkimCap").value.trim();
@@ -1167,7 +1540,7 @@
       const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `megastory-hat-then-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `megastory-hat-then-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
     };
     document.getElementById("importJsonInput").onchange = e => {
@@ -1291,4 +1664,5 @@
     document.getElementById("btnReloadCm").onclick = loadAdminComments;
   </script>
 </body>
+
 </html>

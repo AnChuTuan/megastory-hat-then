@@ -3331,6 +3331,45 @@
         transform: translateX(24px);
       }
     }
+
+
+    /* V9: Indigo blue backdrop behind "HÁT THEN - ĐÀN TÍNH" title & switch */
+    .toggle-head {
+      background: var(--indigo-grad);
+      border-radius: 16px;
+      padding: 26px 20px 24px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(248, 222, 181, 0.35);
+      box-shadow: 0 12px 32px rgba(15, 33, 141, 0.22);
+    }
+
+    .toggle-head p {
+      color: #DCE5FF !important;
+    }
+
+    .toggle-head .toggle-switch {
+      background: var(--accent);
+      border: 1px solid rgba(248, 222, 181, 0.65);
+    }
+
+    .toggle-head .toggle-btn {
+      color: var(--primary);
+    }
+
+    .toggle-head .toggle-btn.active {
+      color: var(--accent);
+    }
+
+    .toggle-title-img {
+      filter: drop-shadow(0 6px 16px rgba(5, 12, 55, 0.42)) !important;
+    }
+
+    @media (max-width: 768px) {
+      .toggle-head {
+        padding: 18px 14px 18px;
+        border-radius: 14px;
+      }
+    }
   </style>
 </head>
 
@@ -4187,7 +4226,7 @@
       }
       if (d.modules && d.modules.collage) {
         d.modules.collage.useDesignedImage = false;
-        d.modules.collage.titleImage = "./assets/collage-title.webp";
+        if (d.modules.collage.titleImage === undefined) d.modules.collage.titleImage = "./assets/collage-title.webp";
         if (!d.modules.collage.images || d.modules.collage.images.length < 4 || (d.modules.collage.images[0] && d.modules.collage.images[0].url.includes("unsplash.com"))) {
           d.modules.collage.images = [
             { url: "./assets/collage-1.webp", caption: "Nghệ nhân thực hành nghi lễ hát Then truyền thống với trang phục và lễ vật cổ truyền." },
@@ -4203,7 +4242,7 @@
         d.modules.concertOverlay.useOverlayImage = true;
       }
       if (d.modules && d.modules.toggleGap) {
-        d.modules.toggleGap.titleImage = "./assets/toggle-title.webp";
+        if (d.modules.toggleGap.titleImage === undefined) d.modules.toggleGap.titleImage = "./assets/toggle-title.webp";
         d.modules.toggleGap.useDesignedCards = false;
       }
       return d;
