@@ -2939,6 +2939,331 @@
     .cm-item {
       animation: cmPopIn 0.45s var(--ease-out-expo) both;
     }
+
+
+    /* ==================== V8: DESKTOP FULL-SCREEN & MOBILE POLISH ==================== */
+    html,
+    body {
+      overflow-x: clip;
+    }
+
+    main {
+      overflow-x: clip;
+    }
+
+    /* Desktop Full-Screen Hero & Immersive Wide Layout */
+    @media (min-width: 900px) {
+      :root {
+        --max-text: 780px;
+        --max-wide: 1200px;
+      }
+
+      .header-inner {
+        max-width: 1400px;
+      }
+
+      .hero {
+        height: 100vh;
+        min-height: 620px;
+      }
+
+      .hero-parallax,
+      .hero-picture {
+        width: 100%;
+        height: 100%;
+      }
+
+      .hero-picture img {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .hero-scroll-wrap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 26px;
+        z-index: 6;
+        text-align: center;
+      }
+
+      .hero-scroll-wrap .scroll-cue {
+        margin: 0;
+      }
+
+      .video-stage-wrap {
+        margin-top: 44px;
+      }
+    }
+
+    /* Mobile Optimization (<= 768px) */
+    @media (max-width: 768px) {
+      body {
+        font-size: 15.5px;
+        line-height: 1.8;
+      }
+
+      .header-inner {
+        height: 54px;
+        padding: 0 14px;
+        gap: 10px;
+      }
+
+      .brand-logo {
+        font-size: 15px;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .share-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 11px;
+      }
+
+      .theme-switch {
+        width: 56px;
+        height: 28px;
+        padding: 0 5px;
+      }
+
+      .theme-switch .ts-knob {
+        width: 21px;
+        height: 21px;
+        top: 2px;
+        left: 2.5px;
+      }
+
+      .theme-switch.is-night .ts-knob {
+        transform: translateX(27px);
+      }
+
+      .theme-switch .ts-icon {
+        width: 17px;
+        height: 17px;
+      }
+
+      .theme-switch .ts-icon svg {
+        width: 12.5px;
+        height: 12.5px;
+      }
+
+      /* Hero on mobile: clear fixed header, keep full title legible */
+      .hero-zone {
+        padding-top: 54px;
+        padding-bottom: 52px;
+      }
+
+      .hero-picture img {
+        max-height: none;
+        height: auto;
+        width: 100%;
+        object-fit: contain;
+      }
+
+      .hero-bottom-fade {
+        height: 64px;
+      }
+
+      .scroll-cue {
+        margin: 12px auto 22px;
+        font-size: 12px;
+        padding: 7px 15px;
+      }
+
+      /* Tighter, cleaner spacing */
+      .text-col,
+      .wide-col {
+        padding: 0 16px;
+      }
+
+      .block-space {
+        margin-top: 28px;
+        margin-bottom: 28px;
+      }
+
+      .sapo {
+        font-size: 16.5px;
+        padding: 18px 16px;
+        margin: 20px 0 22px;
+      }
+
+      .article-p {
+        margin-bottom: 18px;
+        text-align: left;
+      }
+
+      .dropcap::first-letter {
+        font-size: 50px;
+        padding-right: 9px;
+      }
+
+      /* Glass cards & interactive modules */
+      .glass-card {
+        padding: 16px !important;
+        border-radius: 16px;
+      }
+
+      .hotspot-title {
+        font-size: 19px;
+      }
+
+      .hotspot-hint {
+        font-size: 11.5px;
+        padding: 5px 11px;
+      }
+
+      .hotspot-stage img {
+        min-height: 200px;
+      }
+
+      .hs-dot {
+        width: 28px;
+        height: 28px;
+        margin: -14px 0 0 -14px;
+        font-size: 16px;
+      }
+
+      .hs-panel {
+        padding: 14px 15px;
+        gap: 12px;
+      }
+
+      .hs-panel h4 {
+        font-size: 15.5px;
+      }
+
+      .hs-panel p {
+        font-size: 13.5px;
+      }
+
+      .hs-audio-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 16px;
+      }
+
+      /* Before/After & Audio Quote */
+      .ba-knob {
+        width: 38px;
+        height: 38px;
+        font-size: 13px;
+      }
+
+      .ba-badge {
+        font-size: 10.5px;
+        padding: 4px 10px;
+        top: 10px;
+      }
+
+      .audio-quote-card {
+        padding: 16px;
+        gap: 18px;
+        border-radius: 16px;
+      }
+
+      .aq-quote {
+        font-size: 19px;
+      }
+
+      .wave-player {
+        padding: 12px;
+      }
+
+      .wave-play {
+        width: 38px;
+        height: 38px;
+        font-size: 14px;
+      }
+
+      .wave-time {
+        min-width: 66px;
+        font-size: 11px;
+      }
+
+      /* Toggle & Concert */
+      .toggle-head h3 {
+        font-size: 22px;
+      }
+
+      .toggle-switch {
+        min-width: 236px;
+      }
+
+      .toggle-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+
+      .concert-showcase {
+        padding: 0 16px;
+        margin: 32px auto;
+      }
+
+      .concert-story-card {
+        margin: -14px 6px 0;
+        padding: 16px;
+      }
+
+      .concert-story-text {
+        font-size: 14.5px;
+        line-height: 1.7;
+      }
+
+      /* Timeline, Carousel, Credits, Comments */
+      .timeline-wrap {
+        padding: 6px 16px;
+        margin: 28px auto;
+      }
+
+      .tl-item {
+        margin-bottom: 32px;
+      }
+
+      .tl-badge {
+        width: 40px;
+        height: 40px;
+        font-size: 15px;
+        margin-bottom: 14px;
+      }
+
+      .carousel-wrap {
+        padding: 14px;
+        border-radius: 16px;
+      }
+
+      .carousel-slide {
+        flex: 0 0 90%;
+      }
+
+      .carousel-slide img {
+        height: 220px;
+      }
+
+      .credits-box {
+        padding: 20px 18px;
+        margin: 34px 0 28px;
+      }
+
+      .comments-section {
+        padding: 18px 16px;
+        margin: 24px 0 60px;
+      }
+
+      /* Gentler slide distance on mobile so nothing clips awkwardly */
+      .reveal-left {
+        transform: translateX(-24px);
+      }
+
+      .reveal-right {
+        transform: translateX(24px);
+      }
+    }
   </style>
 </head>
 
@@ -3018,11 +3343,10 @@
           </div>
         </div>
         <div class="hero-bottom-fade"></div>
+        <div class="hero-scroll-wrap" style="text-align:center;position:relative;z-index:5;">
+          <a href="#introVideo" class="scroll-cue">Khám phá câu chuyện ↓</a>
+        </div>
       </section>
-
-      <div style="text-align:center;position:relative;z-index:5;">
-        <a href="#introVideo" class="scroll-cue">Khám phá câu chuyện ↓</a>
-      </div>
 
       <div class="wide-col video-stage-wrap reveal-clip" id="introVideo">
         <figure class="video-box">
@@ -3499,7 +3823,6 @@
       const nextMode = isNight ? "white-indigo" : "indigo-starry";
       localStorage.setItem(USER_THEME_KEY, nextMode);
       applyTheme(SITE_DATA.theme || {});
-      showToast(nextMode === "indigo-starry" ? "Đã chuyển sang chế độ Ban đêm (Chàm lam)" : "Đã chuyển sang chế độ Ban ngày (Nền trắng)");
     });
 
     function parseYouTubeId(url) {
