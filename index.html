@@ -3410,6 +3410,16 @@
         padding: 18px 16px 20px;
       }
     }
+
+
+    .cm-act-btn.liked {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    body.theme-indigo-starry .cm-act-btn.liked {
+      color: var(--accent);
+    }
   </style>
 </head>
 
@@ -3811,6 +3821,15 @@
     const CACHE_KEY = "megastory_data_cache_v2";
     const DRAFT_PREVIEW_KEY = "megastory_draft_preview_v1";
     const LOCAL_COMMENTS_KEY = "megastory_comments_local_v1";
+    const LIKED_COMMENTS_KEY = "megastory_liked_comments_v1";
+
+    function getLikedSet() {
+      try { return new Set(JSON.parse(localStorage.getItem(LIKED_COMMENTS_KEY) || "[]").map(String)); }
+      catch (e) { return new Set(); }
+    }
+    function saveLikedSet(set) {
+      localStorage.setItem(LIKED_COMMENTS_KEY, JSON.stringify(Array.from(set)));
+    }
 
     let SITE_DATA = structuredClone(window.DEFAULT_DATA);
     let currentAudio = null;
@@ -4614,6 +4633,7 @@
     }
 
     function renderComments() {
+      const likedSet = getLikedSet();
       const visible = allComments.filter(c => !c.is_hidden);
       document.getElementById("cmCount").textContent = visible.length;
       const roots = visible.filter(c => !c.parent_id);
@@ -4649,7 +4669,7 @@
               </div>
               <div class="cm-text">${escapeHtml(c.content)}</div>
               <div class="cm-actions">
-                <button class="cm-act-btn" onclick="likeComment(${c.id})">👍 Thích (${c.likes || 0})</button>
+                <button class="cm-act-btn ${likedSet.has(String(c.id)) ? "liked" : ""}" onclick="likeComment(${c.id})">${likedSet.has(String(c.id)) ? "Đã thích" : "Thích"} (${c.likes || 0})</button>
                 <button class="cm-act-btn" onclick="toggleReplyForm(${c.id})">Trả lời</button>
                 <span>${formatTime(c.created_at)}</span>
               </div>
@@ -4670,7 +4690,7 @@
                         </div>
                         <div class="cm-text">${escapeHtml(r.content)}</div>
                         <div class="cm-actions">
-                          <button class="cm-act-btn" onclick="likeComment(${r.id})">👍 Thích (${r.likes || 0})</button>
+                          <button class="cm-act-btn ${likedSet.has(String(r.id)) ? "liked" : ""}" onclick="likeComment(${r.id})">${likedSet.has(String(r.id)) ? "Đã thích" : "Thích"} (${r.likes || 0})</button>
                           <span>${formatTime(r.created_at)}</span>
                         </div>
                       </div>
@@ -4692,7 +4712,17 @@
     window.likeComment = async id => {
       const target = allComments.find(c => c.id === id);
       if (!target) return;
-      const newLikes = (target.likes || 0) + 1;
+      const likedSet = getLikedSet();
+      const key = String(id);
+      let newLikes = target.likes || 0;
+      if (likedSet.has(key)) {
+        likedSet.delete(key);
+        newLikes = Math.max(0, newLikes - 1);
+      } else {
+        likedSet.add(key);
+        newLikes = newLikes + 1;
+      }
+      saveLikedSet(likedSet);
       target.likes = newLikes;
       renderComments();
       if (sb) { await sb.from("comments").update({ likes: newLikes }).eq("id", id); }
