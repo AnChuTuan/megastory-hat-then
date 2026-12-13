@@ -2631,6 +2631,17 @@
       opacity: 0.4;
     }
 
+    .toggle-title-img {
+      width: min(520px, 86vw);
+      height: auto;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 6px 18px rgba(5, 12, 55, 0.35));
+    }
+
+    body:not(.theme-indigo-starry) .toggle-title-img {
+      filter: drop-shadow(0 2px 6px rgba(15, 33, 141, 0.45));
+    }
+
     .collage-title-img {
       width: min(720px, 92vw);
       height: auto;
@@ -4071,7 +4082,12 @@
     }
 
     function renderToggle(tg) {
-      document.getElementById("tgHeading").textContent = tg.heading;
+      const tgHeadEl = document.getElementById("tgHeading");
+      if (tg.titleImage) {
+        tgHeadEl.innerHTML = `<img class="toggle-title-img" src="${escapeHtml(tg.titleImage)}" alt="${escapeHtml(tg.heading || "Hát Then - Đàn Tính")}" loading="lazy" />`;
+      } else {
+        tgHeadEl.textContent = tg.heading;
+      }
       document.getElementById("tgSub").textContent = tg.subheading;
       const sw = document.getElementById("toggleSwitch");
       const btnSkim = document.getElementById("btnSkim");
@@ -4186,10 +4202,13 @@
         d.modules.concertOverlay.overlayImage = "./assets/concert-text-box.webp";
         d.modules.concertOverlay.useOverlayImage = true;
       }
-      if (d.modules && d.modules.toggleGap && d.modules.toggleGap.useDesignedCards === undefined) {
-        d.modules.toggleGap.useDesignedCards = true;
-        d.modules.toggleGap.skimCardImg = "./assets/toggle-skim-card.webp";
-        d.modules.toggleGap.deepCardImg = "./assets/toggle-deep-card.webp";
+      if (d.modules && d.modules.toggleGap) {
+        d.modules.toggleGap.titleImage = "./assets/toggle-title.webp";
+        if (d.modules.toggleGap.useDesignedCards === undefined) {
+          d.modules.toggleGap.useDesignedCards = true;
+          d.modules.toggleGap.skimCardImg = "./assets/toggle-skim-card.webp";
+          d.modules.toggleGap.deepCardImg = "./assets/toggle-deep-card.webp";
+        }
       }
       return d;
     }
