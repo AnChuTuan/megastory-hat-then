@@ -1651,9 +1651,9 @@
     };
 
     window.adminReply = async parentId => {
-      const text = prompt("Nhập phản hồi dưới danh nghĩa Ban Biên Tập:");
+      const text = prompt(`Nhập phản hồi dưới tên ${CURRENT_EDITOR}:`);
       if (!text || !text.trim()) return;
-      const payload = { parent_id: parentId, author: "Ban Biên Tập", content: text.trim(), likes: 0, is_admin: true, is_pinned: false, is_hidden: false };
+      const payload = { parent_id: parentId, author: CURRENT_EDITOR, content: text.trim(), likes: 0, is_admin: true, is_pinned: false, is_hidden: false };
       if (sb) {
         await sb.from("comments").insert(payload);
       } else {
