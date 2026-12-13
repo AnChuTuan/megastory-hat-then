@@ -2558,12 +2558,23 @@
     .theme-switch .ts-icon {
       position: relative;
       z-index: 2;
-      font-size: 13.5px;
-      line-height: 1;
       width: 20px;
-      text-align: center;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       user-select: none;
-      transition: opacity 0.25s ease, transform 0.3s var(--ease-out-expo);
+      transition: opacity 0.25s ease, color 0.3s ease, transform 0.3s var(--ease-out-expo);
+    }
+
+    .theme-switch .ts-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .theme-switch .ts-knob {
@@ -2573,26 +2584,21 @@
       width: 25px;
       height: 25px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
       transition: transform 0.35s var(--ease-out-expo), background 0.3s ease;
       z-index: 1;
     }
 
-    /* Night mode = knob slid to the right (🌙) */
+    /* Night mode: White icons, dark track, subtle translucent knob */
+    .theme-switch.is-night {
+      background: rgba(15, 33, 141, 0.55);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+    }
+
     .theme-switch.is-night .ts-knob {
       transform: translateX(30px);
-      background: var(--accent);
-    }
-
-    .theme-switch:not(.is-night) {
-      background: #E4EAFA;
-      border-color: rgba(15, 33, 141, 0.25);
-    }
-
-    .theme-switch:not(.is-night) .ts-knob {
-      transform: translateX(0);
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.22);
     }
 
     .theme-switch.is-night .ts-sun {
@@ -2601,16 +2607,35 @@
 
     .theme-switch.is-night .ts-moon {
       opacity: 1;
-      transform: scale(1.08);
+      transform: scale(1.06);
+    }
+
+    /* Day mode: Black icons, light track, white knob */
+    .theme-switch:not(.is-night) {
+      background: #E5E9F5;
+      border-color: rgba(17, 24, 39, 0.22);
+      color: #111827;
+    }
+
+    .theme-switch:not(.is-night) .ts-knob {
+      transform: translateX(0);
+      background: #FFFFFF;
     }
 
     .theme-switch:not(.is-night) .ts-sun {
       opacity: 1;
-      transform: scale(1.08);
+      transform: scale(1.06);
     }
 
     .theme-switch:not(.is-night) .ts-moon {
-      opacity: 0.45;
+      opacity: 0.4;
+    }
+
+    .collage-title-img {
+      width: min(720px, 92vw);
+      height: auto;
+      margin: 0 auto 12px;
+      filter: drop-shadow(0 6px 18px rgba(5, 12, 55, 0.38));
     }
 
     /* Fix Collage caption contrast in Day mode (blue background needs light text) */
@@ -2673,8 +2698,14 @@
           <button class="theme-switch is-night" id="themeToggleBtn" type="button"
             aria-label="Chuyển chế độ Ban ngày / Ban đêm" title="Chuyển chế độ Ban ngày / Ban đêm">
             <span class="ts-knob"></span>
-            <span class="ts-icon ts-sun">☀️</span>
-            <span class="ts-icon ts-moon">🌙</span>
+            <span class="ts-icon ts-sun"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg></span>
+            <span class="ts-icon ts-moon"><svg viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg></span>
           </button>
           <a class="share-btn" id="shareFb" target="_blank" rel="noopener" title="Chia sẻ Facebook">f</a>
           <a class="share-btn" id="shareZalo" target="_blank" rel="noopener" title="Chia sẻ Zalo">Z</a>
@@ -2742,8 +2773,6 @@
         <div class="sapo reveal" id="p1"></div>
         <p class="article-p dropcap reveal" id="p2"></p>
       </article>
-      <div class="star-divider-wrap reveal"><img class="star-divider-img" src="./assets/divider-star.webp" alt=""
-          loading="lazy" /></div>
 
       <!-- TÍT PHỤ 1 (Seamless Wave Band) -->
       <section class="chapter-band reveal-banner" id="sec-part1">
@@ -2854,8 +2883,6 @@
       <article class="text-col">
         <p class="article-p reveal" id="p8"></p>
       </article>
-      <div class="star-divider-wrap reveal"><img class="star-divider-img" src="./assets/divider-star.webp" alt=""
-          loading="lazy" /></div>
 
       <!-- TÍT PHỤ 2 -->
       <section class="chapter-band reveal-banner" id="sec-part2">
@@ -2918,8 +2945,6 @@
       <article class="text-col">
         <p class="article-p reveal" id="p13"></p>
       </article>
-      <div class="star-divider-wrap reveal"><img class="star-divider-img" src="./assets/divider-star.webp" alt=""
-          loading="lazy" /></div>
 
       <!-- TÍT PHỤ 3 -->
       <section class="chapter-band reveal-banner" id="sec-part3">
@@ -3469,10 +3494,17 @@
           { id: "bau-dan", x: 78.7, y: 79.2, title: "Bầu đàn tính", desc: "Làm từ quả bầu khô tự nhiên khoét rỗng và phơi khô, tạo hộp cộng hưởng trầm ấm, mộc mạc.", audioUrl: "" }
         ];
       }
-      if (d.modules && d.modules.collage && d.modules.collage.useDesignedImage === undefined) {
-        d.modules.collage.useDesignedImage = true;
-        d.modules.collage.designedImage = "./assets/collage-nghi-le.webp";
-        d.modules.collage.designedCaption = "Ảnh tư liệu: Hát Then trong các nghi lễ truyền thống của đồng bào Tày, Nùng, Thái.";
+      if (d.modules && d.modules.collage) {
+        d.modules.collage.useDesignedImage = false;
+        d.modules.collage.titleImage = "./assets/collage-title.webp";
+        if (!d.modules.collage.images || d.modules.collage.images.length < 4 || (d.modules.collage.images[0] && d.modules.collage.images[0].url.includes("unsplash.com"))) {
+          d.modules.collage.images = [
+            { url: "./assets/collage-1.webp", caption: "Nghệ nhân thực hành nghi lễ hát Then truyền thống với trang phục và lễ vật cổ truyền." },
+            { url: "./assets/collage-2.webp", caption: "Tiếng đàn tính hòa nhịp cùng làn điệu Then trong không gian sinh hoạt bản làng." },
+            { url: "./assets/collage-3.webp", caption: "Hát Then giữ vai trò kết nối tâm linh và đời sống cộng đồng người Tày, Nùng, Thái." },
+            { url: "./assets/collage-4.webp", caption: "Các thế hệ nghệ nhân bền bỉ gìn giữ từng nhịp phách, câu hát qua năm tháng." }
+          ];
+        }
       }
       if (d.modules && d.modules.concertOverlay && (!d.modules.concertOverlay.overlayImage || d.modules.concertOverlay.image.includes("unsplash.com"))) {
         d.modules.concertOverlay.image = "./assets/concert-hoang-dung.webp";
@@ -3551,7 +3583,12 @@
         if (colHead) colHead.style.display = "";
         document.getElementById("collageGrid").style.display = "";
         document.getElementById("colSub").textContent = col.subtitle;
-        document.getElementById("colTitle").textContent = col.title;
+        const colTitleEl = document.getElementById("colTitle");
+        if (col.titleImage) {
+          colTitleEl.innerHTML = `<img class="collage-title-img" src="${escapeHtml(col.titleImage)}" alt="${escapeHtml(col.title || "Hát Then trong các nghi lễ")}" loading="lazy" />`;
+        } else {
+          colTitleEl.textContent = col.title;
+        }
         document.getElementById("colLead").textContent = col.leadNote;
         document.getElementById("collageGrid").innerHTML = (col.images || []).map((img, i) => `
           <figure class="collage-item ${i % 2 === 0 ? "reveal-left" : "reveal-right"} reveal-delay-${(i % 3) + 1}">
