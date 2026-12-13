@@ -2532,6 +2532,60 @@
     body.theme-indigo-starry .deep-list strong {
       color: var(--accent);
     }
+
+
+    /* Day / Night Theme Toggle Button in Header */
+    body {
+      transition: background 0.45s ease, color 0.35s ease;
+    }
+
+    .theme-toggle-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 99px;
+      border: 1px solid rgba(248, 222, 181, 0.45);
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.25s var(--ease-out-expo);
+      white-space: nowrap;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--accent);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .site-header.scrolled .theme-toggle-btn {
+      border-color: var(--border);
+      background: #F1F5FF;
+      color: var(--primary);
+    }
+
+    body.theme-indigo-starry .site-header.scrolled .theme-toggle-btn {
+      border-color: rgba(248, 222, 181, 0.38);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--accent);
+    }
+
+    @media (max-width: 560px) {
+      .theme-toggle-label {
+        display: none;
+      }
+
+      .theme-toggle-btn {
+        width: 34px;
+        padding: 0;
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 
@@ -2560,6 +2614,10 @@
           <span class="header-title" id="hdrTitle"></span>
         </div>
         <div class="header-actions">
+          <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Chuyển chế độ Ban ngày / Ban đêm">
+            <span id="themeToggleIcon">🌙</span>
+            <span class="theme-toggle-label" id="themeToggleText">Ban đêm</span>
+          </button>
           <a class="share-btn" id="shareFb" target="_blank" rel="noopener" title="Chia sẻ Facebook">f</a>
           <a class="share-btn" id="shareZalo" target="_blank" rel="noopener" title="Chia sẻ Zalo">Z</a>
           <button class="share-btn" id="shareCopy" title="Sao chép liên kết">🔗</button>
@@ -3033,17 +3091,43 @@
       loadComments();
     }
 
-    function applyTheme(theme) {
-      const styleMode = theme.bgStyle || "indigo-starry";
-      document.body.classList.toggle("theme-indigo-starry", styleMode === "indigo-starry");
-      const r = document.documentElement.style;
-      if (theme.bg) r.setProperty("--bg", theme.bg);
-      if (theme.primary) r.setProperty("--primary", theme.primary);
-      if (theme.secondary) r.setProperty("--secondary", theme.secondary);
-      if (theme.lightBlue) r.setProperty("--light-blue", theme.lightBlue);
-      if (theme.accent) r.setProperty("--accent", theme.accent);
-      if (theme.link) r.setProperty("--link", styleMode === "indigo-starry" ? "#7DD3FC" : theme.link);
+    const USER_THEME_KEY = "megastory_user_theme_mode_v1";
+
+    function updateThemeToggleUI(mode) {
+      const icon = document.getElementById("themeToggleIcon");
+      const text = document.getElementById("themeToggleText");
+      if (!icon || !text) return;
+      if (mode === "indigo-starry") {
+        icon.textContent = "☀️";
+        text.textContent = "Ban ngày";
+      } else {
+        icon.textContent = "🌙";
+        text.textContent = "Ban đêm";
+      }
     }
+
+    function applyTheme(theme) {
+      const userPref = localStorage.getItem(USER_THEME_KEY);
+      const styleMode = userPref || (theme && theme.bgStyle) || "indigo-starry";
+      document.body.classList.toggle("theme-indigo-starry", styleMode === "indigo-starry");
+      updateThemeToggleUI(styleMode);
+      const r = document.documentElement.style;
+      if (theme && theme.bg) r.setProperty("--bg", theme.bg);
+      if (theme && theme.primary) r.setProperty("--primary", theme.primary);
+      if (theme && theme.secondary) r.setProperty("--secondary", theme.secondary);
+      if (theme && theme.lightBlue) r.setProperty("--light-blue", theme.lightBlue);
+      if (theme && theme.accent) r.setProperty("--accent", theme.accent);
+      const baseLink = (theme && theme.link && theme.link !== "#7DD3FC") ? theme.link : "#0066CC";
+      r.setProperty("--link", styleMode === "indigo-starry" ? "#7DD3FC" : baseLink);
+    }
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const isNight = document.body.classList.contains("theme-indigo-starry");
+      const nextMode = isNight ? "white-indigo" : "indigo-starry";
+      localStorage.setItem(USER_THEME_KEY, nextMode);
+      applyTheme(SITE_DATA.theme || {});
+      showToast(nextMode === "indigo-starry" ? "Đã chuyển sang chế độ Ban đêm (Chàm lam)" : "Đã chuyển sang chế độ Ban ngày (Nền trắng)");
+    });
 
     function parseYouTubeId(url) {
       if (!url) return null;
