@@ -2534,57 +2534,113 @@
     }
 
 
-    /* Day / Night Theme Toggle Button in Header */
+    /* Day / Night Sliding Icon Switch (☀️ Left | 🌙 Right) */
     body {
       transition: background 0.45s ease, color 0.35s ease;
     }
 
-    .theme-toggle-btn {
-      height: 34px;
-      padding: 0 12px;
+    .theme-switch {
+      position: relative;
+      width: 64px;
+      height: 32px;
       border-radius: 99px;
-      border: 1px solid rgba(248, 222, 181, 0.45);
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--accent);
+      border: 1.5px solid rgba(248, 222, 181, 0.55);
+      background: rgba(15, 33, 141, 0.45);
+      padding: 0 6px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
       cursor: pointer;
-      font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      transition: all 0.25s var(--ease-out-expo);
-      white-space: nowrap;
+      transition: background 0.35s ease, border-color 0.35s ease;
+      flex-shrink: 0;
     }
 
-    .theme-toggle-btn:hover {
+    .theme-switch .ts-icon {
+      position: relative;
+      z-index: 2;
+      font-size: 13.5px;
+      line-height: 1;
+      width: 20px;
+      text-align: center;
+      user-select: none;
+      transition: opacity 0.25s ease, transform 0.3s var(--ease-out-expo);
+    }
+
+    .theme-switch .ts-knob {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
       background: var(--accent);
-      color: var(--primary);
-      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      transition: transform 0.35s var(--ease-out-expo), background 0.3s ease;
+      z-index: 1;
     }
 
-    .site-header.scrolled .theme-toggle-btn {
-      border-color: var(--border);
-      background: #F1F5FF;
-      color: var(--primary);
+    /* Night mode = knob slid to the right (🌙) */
+    .theme-switch.is-night .ts-knob {
+      transform: translateX(30px);
+      background: var(--accent);
     }
 
-    body.theme-indigo-starry .site-header.scrolled .theme-toggle-btn {
-      border-color: rgba(248, 222, 181, 0.38);
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--accent);
+    .theme-switch:not(.is-night) {
+      background: #E4EAFA;
+      border-color: rgba(15, 33, 141, 0.25);
     }
 
-    @media (max-width: 560px) {
-      .theme-toggle-label {
-        display: none;
+    .theme-switch:not(.is-night) .ts-knob {
+      transform: translateX(0);
+      background: #FFFFFF;
+    }
+
+    .theme-switch.is-night .ts-sun {
+      opacity: 0.45;
+    }
+
+    .theme-switch.is-night .ts-moon {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .theme-switch:not(.is-night) .ts-sun {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .theme-switch:not(.is-night) .ts-moon {
+      opacity: 0.45;
+    }
+
+    /* Fix Collage caption contrast in Day mode (blue background needs light text) */
+    .collage-section figcaption {
+      color: #E8EEFF !important;
+      text-shadow: 0 1px 4px rgba(5, 12, 55, 0.35);
+    }
+
+    /* Continuous gentle floating animation for chapter title images & headings */
+    @keyframes titleFloat {
+
+      0%,
+      100% {
+        transform: translateY(0px) scale(1);
+        filter: drop-shadow(0 10px 24px rgba(5, 12, 55, 0.4));
       }
 
-      .theme-toggle-btn {
-        width: 34px;
-        padding: 0;
-        justify-content: center;
+      50% {
+        transform: translateY(-7px) scale(1.015);
+        filter: drop-shadow(0 16px 32px rgba(248, 222, 181, 0.32));
       }
+    }
+
+    .chapter-title-img {
+      animation: titleFloat 4.6s ease-in-out infinite;
+      will-change: transform, filter;
+    }
+
+    .section-h2 {
+      animation: titleFloat 4.6s ease-in-out infinite;
     }
   </style>
 </head>
@@ -2614,9 +2670,11 @@
           <span class="header-title" id="hdrTitle"></span>
         </div>
         <div class="header-actions">
-          <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Chuyển chế độ Ban ngày / Ban đêm">
-            <span id="themeToggleIcon">🌙</span>
-            <span class="theme-toggle-label" id="themeToggleText">Ban đêm</span>
+          <button class="theme-switch is-night" id="themeToggleBtn" type="button"
+            aria-label="Chuyển chế độ Ban ngày / Ban đêm" title="Chuyển chế độ Ban ngày / Ban đêm">
+            <span class="ts-knob"></span>
+            <span class="ts-icon ts-sun">☀️</span>
+            <span class="ts-icon ts-moon">🌙</span>
           </button>
           <a class="share-btn" id="shareFb" target="_blank" rel="noopener" title="Chia sẻ Facebook">f</a>
           <a class="share-btn" id="shareZalo" target="_blank" rel="noopener" title="Chia sẻ Zalo">Z</a>
@@ -2697,7 +2755,6 @@
         <div class="star-motes" data-motes="12"></div>
         <div class="chapter-band-body">
           <div class="section-banner-inner">
-            <span class="section-num">PHẦN I</span>
             <h2 class="section-h2" id="sub1"></h2>
           </div>
         </div>
@@ -2810,7 +2867,6 @@
         <div class="star-motes" data-motes="12"></div>
         <div class="chapter-band-body">
           <div class="section-banner-inner">
-            <span class="section-num">PHẦN II</span>
             <h2 class="section-h2" id="sub2"></h2>
           </div>
         </div>
@@ -2875,7 +2931,6 @@
         <div class="star-motes" data-motes="12"></div>
         <div class="chapter-band-body">
           <div class="section-banner-inner">
-            <span class="section-num">PHẦN III</span>
             <h2 class="section-h2" id="sub3"></h2>
           </div>
         </div>
@@ -3094,16 +3149,9 @@
     const USER_THEME_KEY = "megastory_user_theme_mode_v1";
 
     function updateThemeToggleUI(mode) {
-      const icon = document.getElementById("themeToggleIcon");
-      const text = document.getElementById("themeToggleText");
-      if (!icon || !text) return;
-      if (mode === "indigo-starry") {
-        icon.textContent = "☀️";
-        text.textContent = "Ban ngày";
-      } else {
-        icon.textContent = "🌙";
-        text.textContent = "Ban đêm";
-      }
+      const btn = document.getElementById("themeToggleBtn");
+      if (!btn) return;
+      btn.classList.toggle("is-night", mode === "indigo-starry");
     }
 
     function applyTheme(theme) {
@@ -3589,13 +3637,14 @@
         entries.forEach(e => {
           if (e.isIntersecting) {
             e.target.classList.add("in-view");
-            if (e.target.id === "baStage" && !baNudged) {
-              baNudged = true;
+            if (e.target.id === "baStage") {
               nudgeBeforeAfter();
             }
+          } else {
+            e.target.classList.remove("in-view");
           }
         });
-      }, { threshold: 0.16, rootMargin: "0px 0px -40px 0px" });
+      }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
       document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-banner, #baStage").forEach(el => revealObs.observe(el));
     }
 
