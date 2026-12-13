@@ -2771,10 +2771,179 @@
         font-size: 15px;
       }
     }
+
+
+    /* ==================== V7: FULL-PAGE NIGHT STARFIELD + DIVERSE ANIMATIONS ==================== */
+    .global-starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+
+    body.theme-indigo-starry .global-starfield {
+      opacity: 1;
+    }
+
+    #appRoot {
+      position: relative;
+      z-index: 1;
+    }
+
+    .g-star {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFDF5 0%, rgba(248, 222, 181, 0.85) 45%, transparent 100%);
+      animation: starTwinkle var(--tw, 4.5s) ease-in-out infinite alternate;
+      will-change: opacity, transform;
+    }
+
+    .g-star.is-cross::before,
+    .g-star.is-cross::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      background: rgba(248, 222, 181, 0.85);
+      transform: translate(-50%, -50%);
+      border-radius: 99px;
+    }
+
+    .g-star.is-cross::before {
+      width: 10px;
+      height: 1.5px;
+    }
+
+    .g-star.is-cross::after {
+      width: 1.5px;
+      height: 10px;
+    }
+
+    @keyframes starTwinkle {
+      0% {
+        opacity: var(--o1, 0.18);
+        transform: scale(0.78);
+      }
+
+      100% {
+        opacity: var(--o2, 0.92);
+        transform: scale(1.22);
+      }
+    }
+
+    /* Varied Scroll-Reveal Animations (so sections don't feel repetitive) */
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.91) translateY(18px);
+      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+      will-change: opacity, transform;
+    }
+
+    .reveal-scale.in-view {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .reveal-blur {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(16px);
+      transition: opacity 0.95s var(--ease-out-expo), filter 0.95s var(--ease-out-expo), transform 0.95s var(--ease-out-expo);
+      will-change: opacity, filter, transform;
+    }
+
+    .reveal-blur.in-view {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    .reveal-clip {
+      opacity: 0;
+      clip-path: inset(0 0 18% 0 round 18px);
+      transform: translateY(22px);
+      transition: opacity 0.95s var(--ease-out-expo), clip-path 1s var(--ease-out-expo), transform 0.95s var(--ease-out-expo);
+      will-change: opacity, clip-path, transform;
+    }
+
+    .reveal-clip.in-view {
+      opacity: 1;
+      clip-path: inset(0 0 0% 0 round 18px);
+      transform: translateY(0);
+    }
+
+    .reveal-tilt {
+      opacity: 0;
+      transform: perspective(1000px) rotateX(8deg) translateY(30px);
+      transform-origin: center bottom;
+      transition: opacity 0.95s var(--ease-out-expo), transform 0.95s var(--ease-out-expo);
+      will-change: opacity, transform;
+    }
+
+    .reveal-tilt.in-view {
+      opacity: 1;
+      transform: perspective(1000px) rotateX(0deg) translateY(0);
+    }
+
+    /* Subtle shimmer on star divider & Sapo border */
+    @keyframes starGlowPulse {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 8px rgba(248, 222, 181, 0.3));
+        transform: scale(1);
+      }
+
+      50% {
+        filter: drop-shadow(0 0 18px rgba(248, 222, 181, 0.72));
+        transform: scale(1.03);
+      }
+    }
+
+    .star-divider-img {
+      animation: starGlowPulse 3.8s ease-in-out infinite;
+    }
+
+    /* Staggered Credits cards & smooth hover lift */
+    .credits-grid>div {
+      padding: 10px 12px;
+      border-radius: 10px;
+      transition: transform 0.3s var(--ease-out-expo), background 0.3s ease;
+    }
+
+    .credits-grid>div:hover {
+      transform: translateY(-3px);
+      background: rgba(15, 33, 141, 0.05);
+    }
+
+    body.theme-indigo-starry .credits-grid>div:hover {
+      background: rgba(248, 222, 181, 0.08);
+    }
+
+    /* Smooth entrance for newly rendered comment items */
+    @keyframes cmPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cm-item {
+      animation: cmPopIn 0.45s var(--ease-out-expo) both;
+    }
   </style>
 </head>
 
 <body>
+  <div class="global-starfield" id="globalStarfield" aria-hidden="true"></div>
   <div id="previewRibbon" class="preview-ribbon">CHẾ ĐỘ XEM TRƯỚC BIÊN TẬP (BẢN NHÁP) — Độc giả bên ngoài chưa nhìn thấy
     thay đổi này</div>
 
@@ -2855,7 +3024,7 @@
         <a href="#introVideo" class="scroll-cue">Khám phá câu chuyện ↓</a>
       </div>
 
-      <div class="wide-col video-stage-wrap reveal" id="introVideo">
+      <div class="wide-col video-stage-wrap reveal-clip" id="introVideo">
         <figure class="video-box">
           <div class="video-ratio" id="videoContainer"></div>
           <figcaption id="videoCaption"></figcaption>
@@ -2874,7 +3043,7 @@
 
     <main>
       <article class="text-col">
-        <div class="sapo reveal" id="p1"></div>
+        <div class="sapo reveal-blur" id="p1"></div>
         <p class="article-p dropcap reveal" id="p2"></p>
       </article>
 
@@ -2903,7 +3072,7 @@
         <p class="article-p reveal" id="p4"></p>
       </article>
 
-      <section class="wide-col block-space reveal-left">
+      <section class="wide-col block-space reveal-tilt">
         <div class="glass-card">
           <div class="hotspot-head">
             <h3 class="hotspot-title" id="hsTitle"></h3>
@@ -2957,7 +3126,7 @@
         <p class="article-p reveal" id="p6"></p>
       </article>
 
-      <section class="wide-col block-space reveal-right">
+      <section class="wide-col block-space reveal-scale">
         <div class="glass-card" style="padding:20px;">
           <div class="ba-stage" id="baStage">
             <img id="baAfterImg" src="" alt="Then hôm nay" loading="lazy" />
@@ -3015,10 +3184,10 @@
       </article>
 
       <section class="concert-showcase" id="concertOverlay">
-        <div class="concert-photo-frame reveal-left" id="concertPhotoFrame" title="Bấm để xem ảnh lớn">
+        <div class="concert-photo-frame reveal-clip" id="concertPhotoFrame" title="Bấm để xem ảnh lớn">
           <img id="concertPhotoImg" src="" alt="Biểu diễn hát Then trên sân khấu đương đại" loading="lazy" />
         </div>
-        <div class="concert-story-card reveal-right">
+        <div class="concert-story-card reveal-scale">
           <span class="concert-kicker">Sân khấu đương đại</span>
           <div class="concert-story-text" id="concertText"></div>
           <div class="concert-story-cap" id="concertCap"></div>
@@ -3037,7 +3206,7 @@
         <p class="article-p reveal" id="p12"></p>
       </article>
 
-      <section class="wide-col block-space reveal-left">
+      <section class="wide-col block-space reveal-tilt">
         <div class="glass-card" style="padding:32px 26px;">
           <div class="toggle-head">
             <h3 id="tgHeading"></h3>
@@ -3081,7 +3250,7 @@
         <p class="article-p reveal" id="p14"></p>
       </article>
 
-      <section class="wide-col block-space reveal-right">
+      <section class="wide-col block-space reveal-scale">
         <figure>
           <div class="zoom-figure" id="projectZoomBox" title="Bấm để phóng to / thu nhỏ">
             <img id="projectZoomImg" src="" alt="Dự án Then Mạch Lưu Thanh" loading="lazy" />
@@ -3126,15 +3295,15 @@
         <div class="star-divider-wrap reveal"><img class="star-divider-img" src="./assets/divider-star.webp" alt=""
             loading="lazy" /></div>
         <p class="article-p reveal" id="p17"></p>
-        <p class="article-p reveal" id="p18"></p>
-        <p class="article-p reveal" id="p19"></p>
+        <p class="article-p reveal-blur" id="p18"></p>
+        <p class="article-p reveal-blur" id="p19"></p>
 
-        <section class="credits-box reveal">
+        <section class="credits-box reveal-scale">
           <div class="credits-title">Nhóm tác giả thực hiện</div>
           <div class="credits-grid" id="creditsGrid"></div>
         </section>
 
-        <section class="comments-section reveal" id="commentsSection">
+        <section class="comments-section reveal-tilt" id="commentsSection">
           <div class="cm-header">
             <h3>Ý kiến (<span id="cmCount">0</span>)</h3>
             <span class="cm-rule">Vui lòng chia sẻ quan điểm văn minh, tôn trọng văn hóa</span>
@@ -3234,8 +3403,29 @@
       });
     }
 
+
+    function populateGlobalStarfield() {
+      const sf = document.getElementById("globalStarfield");
+      if (!sf) return;
+      const count = window.innerWidth < 768 ? 42 : 75;
+      let html = "";
+      for (let i = 0; i < count; i++) {
+        const isCross = i % 9 === 0;
+        const size = isCross ? (2.5 + Math.random() * 1.5).toFixed(1) : (1.5 + Math.random() * 3.2).toFixed(1);
+        const left = (Math.random() * 99).toFixed(2);
+        const top = (Math.random() * 99).toFixed(2);
+        const tw = (2.8 + Math.random() * 5.2).toFixed(1);
+        const delay = (-Math.random() * 6).toFixed(1);
+        const o1 = (0.12 + Math.random() * 0.22).toFixed(2);
+        const o2 = (0.62 + Math.random() * 0.35).toFixed(2);
+        html += `<span class="g-star${isCross ? " is-cross" : ""}" style="width:${size}px;height:${size}px;left:${left}%;top:${top}%;--tw:${tw}s;--o1:${o1};--o2:${o2};animation-delay:${delay}s;"></span>`;
+      }
+      sf.innerHTML = html;
+    }
+
     async function initData() {
       populateStarMotes();
+      populateGlobalStarfield();
       const params = new URLSearchParams(location.search);
       const isPreview = params.get("preview") === "1";
 
@@ -3784,7 +3974,7 @@
           }
         });
       }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
-      document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-banner, #baStage").forEach(el => revealObs.observe(el));
+      document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-clip, .reveal-tilt, .reveal-banner, #baStage").forEach(el => revealObs.observe(el));
     }
 
     let rafTicking = false;
