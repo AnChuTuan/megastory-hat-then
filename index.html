@@ -4201,18 +4201,24 @@
 
     function renderToggle(tg) {
       const tgHeadEl = document.getElementById("tgHeading");
-      if (tg.titleImage) {
-        tgHeadEl.innerHTML = `<img class="toggle-title-img" src="${escapeHtml(tg.titleImage)}" alt="${escapeHtml(tg.heading || "Then Singing - Tinh Lute")}" loading="lazy" />`;
-      } else {
-        tgHeadEl.textContent = tg.heading;
+      function paintToggleTitle(mode) {
+        const imgUrl = mode === "skim"
+          ? (tg.skimTitleImage || "./assets/toggle-title-skim.webp")
+          : (tg.titleImage || "./assets/toggle-title.webp");
+        const altTxt = mode === "skim" ? "Approach Distance" : "Then Singing - Tinh Lute";
+        if (imgUrl) {
+          tgHeadEl.innerHTML = `<img class="toggle-title-img" src="${escapeHtml(imgUrl)}" alt="${altTxt}" loading="lazy" />`;
+        } else {
+          tgHeadEl.textContent = tg.heading;
+        }
       }
       document.getElementById("tgSub").textContent = tg.subheading;
       const sw = document.getElementById("toggleSwitch");
       const btnSkim = document.getElementById("btnSkim");
       const btnDeep = document.getElementById("btnDeep");
       const box = document.getElementById("toggleContent");
-      btnSkim.textContent = tg.skimTabLabel || "Skim";
-      btnDeep.textContent = tg.deepTabLabel || "Dive Deep";
+      btnSkim.textContent = tg.skimTabLabel || "Scroll";
+      btnDeep.textContent = tg.deepTabLabel || "Understand";
 
       function paintMode(mode) {
         if (tg.useDesignedCards && tg.skimCardImg && tg.deepCardImg) {
@@ -4269,6 +4275,7 @@
         sw.classList.toggle("is-deep", mode === "deep");
         btnSkim.classList.toggle("active", mode === "skim");
         btnDeep.classList.toggle("active", mode === "deep");
+        paintToggleTitle(mode);
         if (animate) {
           box.classList.add("fading");
           setTimeout(() => { paintMode(mode); box.classList.remove("fading"); }, 180);
@@ -4333,8 +4340,13 @@
         d.modules.concertOverlay.overlayImage = "./assets/concert-text-box.webp";
         d.modules.concertOverlay.useOverlayImage = true;
       }
+      if (d.hero && d.hero.pcBanner && d.hero.pcBanner.includes("1797151314168-snceu.webp")) {
+        d.hero.pcBanner = "./assets/hero-pc.webp";
+        d.hero.mobileBanner = "./assets/hero-pc.webp";
+      }
       if (d.modules && d.modules.toggleGap) {
-        if (d.modules.toggleGap.titleImage === undefined) d.modules.toggleGap.titleImage = "./assets/toggle-title.webp";
+        if (!d.modules.toggleGap.titleImage) d.modules.toggleGap.titleImage = "./assets/toggle-title.webp";
+        if (!d.modules.toggleGap.skimTitleImage) d.modules.toggleGap.skimTitleImage = "./assets/toggle-title-skim.webp";
         d.modules.toggleGap.useDesignedCards = false;
       }
       return d;
