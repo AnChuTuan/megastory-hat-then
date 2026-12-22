@@ -1491,8 +1491,8 @@
     }
     body.theme-indigo-starry .credits-title { background: transparent; }
     body.theme-indigo-starry .hotspot-stage {
-      background: #FFFFFF;
-      border: 2px solid rgba(248, 222, 181, 0.55);
+      background: #0B1868;
+      border: 2px solid rgba(248, 222, 181, 0.45);
     }
     body.theme-indigo-starry .hs-panel {
       background: rgba(10, 22, 92, 0.72);
@@ -3022,7 +3022,7 @@
 
 
     // Ensure designed assets in ./assets/ are always applied even if old config.js/Supabase data is loaded
-    const ASSET_VER = "en15";
+    const ASSET_VER = "en16";
     function withAssetVer(url) {
       if (!url || typeof url !== "string") return url;
       if (url.startsWith("./assets/") && !url.includes("?")) return `${url}?v=${ASSET_VER}`;
@@ -3045,18 +3045,18 @@
           "./assets/audio/dan-tinh-headstock.wav",
           "./assets/audio/dan-tinh-neck.wav",
           "./assets/audio/dan-tinh-soundboard.wav",
-          "./assets/audio/dan-tinh-tailpiece.wav",
           "./assets/audio/dan-tinh-gourd.wav"
         ];
-        if (!d.modules.hotspot.image || d.modules.hotspot.image.includes("unsplash.com")) {
-          d.modules.hotspot.image = "./assets/dan-tinh-hotspot.webp";
-          d.modules.hotspot.hint = "Tap the 5 (+) points on the tinh lute to explore its structure";
+        const hsImg = d.modules.hotspot.image || "";
+        const isBuiltInHs = !hsImg || hsImg.includes("unsplash.com") || hsImg.includes("dan-tinh-hotspot.webp");
+        if (isBuiltInHs) {
+          d.modules.hotspot.image = withAssetVer("./assets/dan-tinh-hotspot.webp");
+          d.modules.hotspot.hint = "Tap the 4 (+) points on the tinh lute to explore its structure";
           d.modules.hotspot.points = [
-            { id: "dau-dan", x: 8.6, y: 22.8, title: "Headstock & Tuning Pegs", desc: "Finely carved at the top of the neck, fitted with 2 or 3 wooden pegs (tinh tau) to adjust string pitch.", audioUrl: defaultAudios[0] },
-            { id: "can-dan", x: 42.5, y: 42.6, title: "Neck (Mulberry / Wrightia Wood)", desc: "Slender and fretless, allowing artisans to glide and ornament notes freely alongside Then vocals.", audioUrl: defaultAudios[1] },
-            { id: "mat-dan", x: 89.2, y: 54.0, title: "Soundboard (Coral Tree Wood)", desc: "Crafted from lightweight, thinly planed wood sealed over the gourd opening for a clear tone.", audioUrl: defaultAudios[2] },
-            { id: "chot-day", x: 94.8, y: 74.5, title: "Tailpiece & String Anchor", desc: "Secures the strings running from the headstock across the bridge, maintaining steady tension.", audioUrl: defaultAudios[3] },
-            { id: "bau-dan", x: 78.7, y: 79.2, title: "Gourd Resonator", desc: "Made from a hollowed, sun-dried natural gourd, creating the warm, rustic resonance of Then melodies.", audioUrl: defaultAudios[4] }
+            { id: "dau-dan", x: 9.7, y: 19.6, title: "Headstock & Tuning Pegs", desc: "Finely carved at the top of the neck, fitted with 2 or 3 wooden pegs (tinh tau) to adjust string tension and pitch.", audioUrl: defaultAudios[0] },
+            { id: "can-dan", x: 34.0, y: 38.6, title: "Neck (Mulberry / Wrightia Wood)", desc: "Slender and fretless, crafted from mulberry or wrightia wood so artisans can freely glide, bend, and ornament notes alongside Then vocals.", audioUrl: defaultAudios[1] },
+            { id: "day-dan", x: 55.1, y: 50.9, title: "Strings (Silk / Nylon Strings)", desc: "Traditionally twisted from natural silk (and modern nylon), stretched tightly along the fretless neck to produce bright, expressive pentatonic melodies.", audioUrl: defaultAudios[2] },
+            { id: "bau-dan", x: 79.3, y: 58.1, title: "Gourd Resonator & Soundboard", desc: "A hollowed, sun-dried natural gourd sealed with a thin coral-tree wood soundboard, creating the warm, rustic resonance iconic to Then singing.", audioUrl: defaultAudios[3] }
           ];
         } else if (Array.isArray(d.modules.hotspot.points)) {
           d.modules.hotspot.points.forEach((pt, idx) => {
