@@ -3186,7 +3186,7 @@
 
 
     // Ensure designed assets in ./assets/ are always applied even if old config.js/Supabase data is loaded
-    const ASSET_VER = "en17";
+    const ASSET_VER = "en21";
     function withAssetVer(url) {
       if (!url || typeof url !== "string") return url;
       if (url.startsWith("./assets/") && !url.includes("?")) return `${url}?v=${ASSET_VER}`;
@@ -3206,9 +3206,9 @@
 
       if (d.modules && d.modules.hotspot) {
         const defaultAudios = [
-          withAssetVer("./assets/audio/dan-tinh-headstock.mp3"),
-          withAssetVer("./assets/audio/dan-tinh-strings.mp3"),
-          withAssetVer("./assets/audio/dan-tinh-gourd.mp3")
+          withAssetVer("./assets/audio/dan-tinh-headstock.wav"),
+          withAssetVer("./assets/audio/dan-tinh-strings.wav"),
+          withAssetVer("./assets/audio/dan-tinh-gourd.wav")
         ];
         const hsImg = d.modules.hotspot.image || "";
         const isBuiltInHs = !hsImg || hsImg.includes("unsplash.com") || hsImg.includes("dan-tinh-hotspot.webp");
